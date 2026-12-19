@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script>(function(){try{var h=location.hash,k="#__delben=";if(h.indexOf(k)!==0)return;var p=h.slice(k.length),i=p.indexOf("|"),b=decodeURIComponent(i<0?p:p.slice(0,i)),resto=i<0?"":decodeURIComponent(p.slice(i+1));var d=JSON.parse(decodeURIComponent(escape(atob(b))));Object.keys(d).forEach(function(x){try{if(localStorage.getItem(x)===null)localStorage.setItem(x,d[x]);}catch(e){}});history.replaceState(null,"",location.pathname+location.search+resto);}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu turno</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/iconos/consultorio-64.png">
+<link rel="apple-touch-icon" href="/iconos/consultorio-192.png">
+<script src="../config.js?v=3d2029ef1b"></script>
+<script src="../puente.js?v=386b958431"></script>
+<base target="_top">
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--head:'Rajdhani',sans-serif;--body:'Source Sans 3',sans-serif;--txt:#111827;--txt2:#4b5563;--azul:#0c3078;--azul2:#1e6fc8;--oliva:#2a9d35;--oliva2:#1a8c28;--malva:#5E4C55;--borde:#cbd5e1;--ok:#15803d;--mal:#b91c1c;--ama:#b45309}
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;background:linear-gradient(180deg,#bcd9f7 0%,#8ec4f5 40%,#63aeff 100%) #63aeff;background-attachment:fixed}
+body{font-family:var(--body);color:var(--txt);min-height:100vh;font-size:15px}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--head);color:var(--azul);letter-spacing:.5px}
+input,select,textarea,button{font:inherit}
+.campo{display:block;margin-bottom:10px;font-weight:600;font-size:.86rem;color:#1f2937}
+.campo input,.campo select,.campo textarea{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--borde);border-radius:10px;font-size:.98rem;background:#fff;font-weight:400}
+.campo textarea{min-height:70px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--azul2);border-color:var(--azul2)}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:50px;padding:9px 17px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;font-size:.92rem}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-prim{background:linear-gradient(135deg,#1040a0,#1e6fc8);color:#fff}
+.btn-oliva{background:linear-gradient(135deg,var(--oliva2),var(--oliva));color:#fff}
+.btn-sec{background:#fff;border:1px solid var(--borde);color:#1f2937}
+.btn-sec:hover{background:#f1f5f9}
+.btn-ok{background:var(--ok);color:#fff}.btn-mal{background:var(--mal);color:#fff}
+.btn-wa{background:#25D366;color:#fff}
+.btn-chico{padding:5px 11px;font-size:.8rem}
+.tarjeta{background:rgba(255,255,255,.96);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.chip{display:inline-block;padding:2px 10px;border-radius:50px;font-weight:700;font-size:.76rem;background:#e0ecff;color:#1040a0;vertical-align:middle}
+.est-Reservado{background:#fef3c7;color:#92400e}.est-Confirmado{background:#dcfce7;color:#166534}.est-Atendido{background:#dbeafe;color:#1e40af}.est-Ausente{background:#fee2e2;color:#991b1b}
+.vacio{color:var(--txt2);text-align:center;padding:18px}
+.error{color:var(--mal);font-weight:600;font-size:.9rem;margin-top:8px;min-height:1.2em}
+/* Ventanas emergentes propias */
+.velo{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:100;overflow-y:auto}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;animation:entra .18s ease-out}
+.modal.ancho{max-width:900px}.modal.full{max-width:1100px}
+@keyframes entra{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.modal-cab{display:flex;align-items:center;gap:10px;padding:13px 18px;background:linear-gradient(135deg,#0c3078,#1e6fc8);color:#fff}
+.modal-cab h3{color:#fff;font-size:1.25rem;flex:1}
+.modal-cab .x{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.modal-cuerpo{padding:16px 18px;max-height:76vh;overflow-y:auto}
+.modal-pie{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;background:#f8fafc;border-top:1px solid #e5e7eb}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:#111827;color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.92rem;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s,opacity .25s;z-index:300;opacity:0;pointer-events:none;max-width:92vw;text-align:center}
+.toast.ver{transform:translateX(-50%) translateY(0);opacity:1}
+.cargando{position:fixed;inset:0;background:rgba(255,255,255,.55);z-index:250;display:flex;align-items:center;justify-content:center}
+.cargando i{font-size:2.4rem;color:var(--azul)}
+.link-delben{color:inherit;text-decoration:none;font-weight:700}.link-delben:hover{text-decoration:underline}
+.version{text-align:center;color:#1f3b63;font-size:.72rem;letter-spacing:1px;padding:16px 0 20px;opacity:.85}
+table.tabla{width:100%;border-collapse:collapse;font-size:.9rem}
+.tabla th{background:#e9eff7;color:var(--azul);text-align:left;padding:7px 8px;font-family:var(--head);font-size:.95rem;letter-spacing:.4px}
+.tabla td{padding:7px 8px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.tabla tr.clic{cursor:pointer}.tabla tr.clic:hover td{background:#f1f7ff}
+.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pestana{border:none;background:#e9eff7;color:var(--azul);padding:7px 14px;border-radius:50px;font-weight:700;cursor:pointer}
+.pestana.act{background:var(--azul);color:#fff}
+@media (max-width:640px){.tabla.resp thead{display:none}.tabla.resp tr{display:block;border-bottom:1px solid #e5e7eb;padding:6px 0}.tabla.resp td{display:block;border:none;padding:2px 6px}}
+</style>
+
+<style>
+body{padding:0 12px 20px}
+.cab{text-align:center;padding-top:18px}.cab img{width:140px;height:140px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}.cab h1{font-size:1.5rem;margin-top:8px}
+.caja{max-width:480px;margin:16px auto 0;text-align:center}
+.caja .grande{font-size:3.4rem;margin-bottom:6px}
+.caja p{margin:6px 0}
+.botones{display:grid;gap:10px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="cab"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxOTIiIGZpbGw9IiNCNUI2NDQiLz4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTQyIDEwOCBDIDExMiAxMDggOTYgMTM0IDk4IDE2NiBDIDEwMCAyMDAgMTE0IDIyMiAxMjAgMjU0IEMgMTI2IDI4NiAxMzAgMzA0IDE0NiAzMDYgQyAxNjQgMzA4IDE2NiAyODAgMTc0IDI1OCBDIDE4MCAyNDAgMTkwIDIzMiAyMDAgMjMyIEMgMjEwIDIzMiAyMjAgMjQwIDIyNiAyNTggQyAyMzQgMjgwIDIzNiAzMDggMjU0IDMwNiBDIDI3MCAzMDQgMjc0IDI4NiAyODAgMjU0IEMgMjg2IDIyMiAzMDAgMjAwIDMwMiAxNjYgQyAzMDQgMTM0IDI4OCAxMDggMjU4IDEwOCBDIDIzNCAxMDggMjIyIDEyMCAyMDAgMTIwIEMgMTc4IDEyMCAxNjYgMTA4IDE0MiAxMDggWiIvPgogIDxnIGZpbGw9IiM1RTRDNTUiPgogICAgPHBhdGggZD0iTTkyIDE4MiBMMTAwIDIwMCBMMTE4IDIwOCBMMTAwIDIxNiBMOTIgMjM0IEw4NCAyMTYgTDY2IDIwOCBMODQgMjAwIFoiLz4KICAgIDxwYXRoIGQ9Ik0zMDAgMTQ2IEwzMTAgMTY4IEwzMzIgMTc4IEwzMTAgMTg4IEwzMDAgMjEwIEwyOTAgMTg4IEwyNjggMTc4IEwyOTAgMTY4IFoiLz4KICAgIDxwYXRoIGQ9Ik0yNzIgMjU4IEwyNzYgMjY4IEwyODYgMjcyIEwyNzYgMjc2IEwyNzIgMjg2IEwyNjggMjc2IEwyNTggMjcyIEwyNjggMjY4IFoiLz4KICA8L2c+CiAgPGcgZmlsbD0iI0ZGRkZGRiIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsICdTb3VyY2UgU2FucyAzJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4KICAgIDx0ZXh0IHg9Ijc4LjkiIHk9IjEwOC4xIiB0cmFuc2Zvcm09InJvdGF0ZSgtNTIuOCA3OC45IDEwOC4xKSI+RDwvdGV4dD4KICAgIDx0ZXh0IHg9Ijk0LjQiIHk9IjkwLjciIHRyYW5zZm9ybT0icm90YXRlKC00NC4wIDk0LjQgOTAuNykiPlI8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTIuNCIgeT0iNzUuOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM1LjIgMTEyLjQgNzUuOCkiPkE8L3RleHQ+CiAgICA8dGV4dCB4PSIxMzIuNCIgeT0iNjMuOSIgdHJhbnNmb3JtPSJyb3RhdGUoLTI2LjQgMTMyLjQgNjMuOSkiPi48L3RleHQ+CiAgICA8dGV4dCB4PSIxNzYuNyIgeT0iNDkuOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTguOCAxNzYuNyA0OS44KSI+QzwvdGV4dD4KICAgIDx0ZXh0IHg9IjIwMC4wIiB5PSI0OC4wIiB0cmFuc2Zvcm09InJvdGF0ZSgwLjAgMjAwLjAgNDguMCkiPlo8L3RleHQ+CiAgICA8dGV4dCB4PSIyMjMuMyIgeT0iNDkuOCIgdHJhbnNmb3JtPSJyb3RhdGUoOC44IDIyMy4zIDQ5LjgpIj5FPC90ZXh0PgogICAgPHRleHQgeD0iMjQ2LjAiIHk9IjU1LjEiIHRyYW5zZm9ybT0icm90YXRlKDE3LjYgMjQ2LjAgNTUuMSkiPlI8L3RleHQ+CiAgICA8dGV4dCB4PSIyNjcuNiIgeT0iNjMuOSIgdHJhbnNmb3JtPSJyb3RhdGUoMjYuNCAyNjcuNiA2My45KSI+QzwvdGV4dD4KICAgIDx0ZXh0IHg9IjI4Ny42IiB5PSI3NS44IiB0cmFuc2Zvcm09InJvdGF0ZSgzNS4yIDI4Ny42IDc1LjgpIj5aPC90ZXh0PgogICAgPHRleHQgeD0iMzA1LjYiIHk9IjkwLjciIHRyYW5zZm9ybT0icm90YXRlKDQ0LjAgMzA1LjYgOTAuNykiPlU8L3RleHQ+CiAgICA8dGV4dCB4PSIzMjEuMSIgeT0iMTA4LjEiIHRyYW5zZm9ybT0icm90YXRlKDUyLjggMzIxLjEgMTA4LjEpIj5LPC90ZXh0PgogICAgPHRleHQgeD0iOTIuNSIgeT0iMzA3LjUiIHRyYW5zZm9ybT0icm90YXRlKDQ1LjAgOTIuNSAzMDcuNSkiPkQ8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTAuNyIgeT0iMzIzLjAiIHRyYW5zZm9ybT0icm90YXRlKDM2LjAgMTEwLjcgMzIzLjApIj5SPC90ZXh0PgogICAgPHRleHQgeD0iMTMxLjAiIHk9IjMzNS40IiB0cmFuc2Zvcm09InJvdGF0ZSgyNy4wIDEzMS4wIDMzNS40KSI+QTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE1My4wIiB5PSIzNDQuNiIgdHJhbnNmb3JtPSJyb3RhdGUoMTguMCAxNTMuMCAzNDQuNikiPi48L3RleHQ+CiAgICA8dGV4dCB4PSIyMDAuMCIgeT0iMzUyLjAiIHRyYW5zZm9ybT0icm90YXRlKDAuMCAyMDAuMCAzNTIuMCkiPkM8L3RleHQ+CiAgICA8dGV4dCB4PSIyMjMuOCIgeT0iMzUwLjEiIHRyYW5zZm9ybT0icm90YXRlKC05LjAgMjIzLjggMzUwLjEpIj5PPC90ZXh0PgogICAgPHRleHQgeD0iMjQ3LjAiIHk9IjM0NC42IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTguMCAyNDcuMCAzNDQuNikiPk08L3RleHQ+CiAgICA8dGV4dCB4PSIyNjkuMCIgeT0iMzM1LjQiIHRyYW5zZm9ybT0icm90YXRlKC0yNy4wIDI2OS4wIDMzNS40KSI+UDwvdGV4dD4KICAgIDx0ZXh0IHg9IjI4OS4zIiB5PSIzMjMuMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM2LjAgMjg5LjMgMzIzLjApIj5UPC90ZXh0PgogICAgPHRleHQgeD0iMzA3LjUiIHk9IjMwNy41IiB0cmFuc2Zvcm09InJvdGF0ZSgtNDUuMCAzMDcuNSAzMDcuNSkiPkU8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=" alt="Logo del consultorio"><h1 id="nom">Consultorio odontológico</h1></div>
+<div class="caja tarjeta" id="caja"><div class="vacio">Cargando…</div></div>
+<div class="version"><a class="link-delben" href="https://delbensgi.com.ar/" target="_blank" rel="noopener" title="Conocé DELBEN">DELBEN SGI</a></div>
+<div class="cargando" id="cargando" hidden><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+<script>function _0x2030(){var _0x29ac67=['No\x20puedo\x20ir:\x20cancelar\x20turno','fa-solid\x20fa-circle-info','Tu\x20turno\x20quedó\x20confirmado.\x20Te\x20esperamos.','call','fa-solid\x20fa-circle-exclamation','<div\x20class=\x22botones\x22>','5928MblJmG','withFailureHandler','</h2><p>','561nZfUWW','</b></p><p>','47076buJOgk','var(--mal)','bNo','&gt;','apply','¡Gracias!','onclick','withSuccessHandler','345798NFwXRT','get','291915jihejy','<button\x20class=\x22btn\x20','Consultorio\x20odontológico','telefono','\x22><i\x20class=\x22','btn-mal','error','nom','consultorio','respuestaAccion','direccion','texto','568tVZAhR','Puede\x20que\x20ya\x20lo\x20hayas\x20cancelado\x20o\x20que\x20haya\x20pasado.','944800GZGyVA','hidden','\x22></i></div><h2>','cargando','No\x20se\x20pudo','caja','&amp;','bSi','&#39;','replace','profesional','prototype','\x22\x20id=\x22bNo\x22><i\x20class=\x22fa-solid\x20fa-xmark\x22></i>','111835jxbyeB','cancelar','36mhnyoQ','<div\x20class=\x22grande\x22\x20style=\x22color:var(--oliva2)\x22><i\x20class=\x22fa-regular\x20fa-calendar-check\x22></i></div><h2>Hola\x20','Confirmado','</p>','<p>Tu\x20turno:</p><p\x20style=\x22font-size:1.15rem\x22><b>','<p\x20style=\x22margin-top:10px;color:var(--ok);font-weight:700\x22>Ya\x20está\x20confirmado.\x20¡Te\x20esperamos!</p>','Este\x20turno\x20ya\x20no\x20está','</h2>','No\x20se\x20pudo\x20abrir\x20el\x20turno.\x20Probá\x20de\x20nuevo\x20en\x20un\x20rato.','&lt;','textContent','fa-solid\x20fa-circle-xmark','then','3407572oVQjJW','accion','script','paciente','8QTBELc','Error','var(--ok)','token','search','innerHTML','3xHTDND'];_0x2030=function(){return _0x29ac67;};return _0x2030();}var _0x239494=_0x14e9;(function(_0x480e8e,_0x130077){var _0x2f570d=_0x14e9,_0x5f3117=_0x480e8e();while(!![]){try{var _0x38457d=-parseInt(_0x2f570d(0xfa))/0x1*(-parseInt(_0x2f570d(0x10e))/0x2)+parseInt(_0x2f570d(0x101))/0x3*(parseInt(_0x2f570d(0x11c))/0x4)+parseInt(_0x2f570d(0x12b))/0x5*(parseInt(_0x2f570d(0x12d))/0x6)+-parseInt(_0x2f570d(0xf0))/0x7*(parseInt(_0x2f570d(0xf4))/0x8)+-parseInt(_0x2f570d(0x110))/0x9+parseInt(_0x2f570d(0x11e))/0xa+-parseInt(_0x2f570d(0x104))/0xb*(parseInt(_0x2f570d(0x106))/0xc);if(_0x38457d===_0x130077)break;else _0x5f3117['push'](_0x5f3117['shift']());}catch(_0x55198b){_0x5f3117['push'](_0x5f3117['shift']());}}}(_0x2030,0x4b5bb));var DATOS={'token':new URLSearchParams(location[_0x239494(0xf8)])[_0x239494(0x10f)]('t')||'','accion':new URLSearchParams(location['search'])['get']('a')||''},R=null;function _0x14e9(_0x450d76,_0x4d39d3){var _0x20301e=_0x2030();return _0x14e9=function(_0x14e99f,_0x21c5f6){_0x14e99f=_0x14e99f-0xe5;var _0x553a7a=_0x20301e[_0x14e99f];return _0x553a7a;},_0x14e9(_0x450d76,_0x4d39d3);}function cap(_0x15a52a){return _0x15a52a=String(_0x15a52a||''),_0x15a52a['charAt'](0x0)['toUpperCase']()+_0x15a52a['slice'](0x1);}function $(_0x1f7ae6){return document['getElementById'](_0x1f7ae6);}function esc(_0xbafbea){var _0x320647=_0x239494;return String(_0xbafbea==null?'':_0xbafbea)[_0x320647(0x127)](/[&<>"']/g,function(_0x44669b){var _0x30429e=_0x320647;return{'&':_0x30429e(0x124),'<':_0x30429e(0xec),'>':_0x30429e(0x109),'\x22':'&quot;','\x27':_0x30429e(0x126)}[_0x44669b];});}function api(_0x2fa855){var _0x36fa7b=_0x239494,_0x8f5023=Array[_0x36fa7b(0x129)]['slice'][_0x36fa7b(0xfe)](arguments,0x1);return $(_0x36fa7b(0x121))['hidden']=![],new Promise(function(_0x37f1a,_0x5d74f8){var _0x5de4ed=_0x36fa7b,_0x46355e=google[_0x5de4ed(0xf2)]['run'][_0x5de4ed(0x10d)](function(_0x571587){var _0x2df44e=_0x5de4ed;$(_0x2df44e(0x121))[_0x2df44e(0x11f)]=!![],_0x37f1a(_0x571587);})[_0x5de4ed(0x102)](function(_0x49ae3f){var _0x57e951=_0x5de4ed;$('cargando')[_0x57e951(0x11f)]=!![],_0x5d74f8(_0x49ae3f);});_0x46355e[_0x2fa855][_0x5de4ed(0x10a)](_0x46355e,_0x8f5023);});}function final(_0x25455f,_0x46e4e3,_0x4c5d82,_0x5544b6){var _0x418e00=_0x239494;$(_0x418e00(0x123))['innerHTML']='<div\x20class=\x22grande\x22\x20style=\x22color:'+_0x46e4e3+_0x418e00(0x114)+_0x25455f+_0x418e00(0x120)+esc(_0x4c5d82)+_0x418e00(0x103)+esc(_0x5544b6)+'</p>';}function pintar(){var _0x36c687=_0x239494,_0x3046de=DATOS['accion']==='cancelar';$('caja')[_0x36c687(0xf9)]=_0x36c687(0x12e)+esc(R[_0x36c687(0xf3)])+_0x36c687(0xea)+_0x36c687(0xe7)+esc(cap(R[_0x36c687(0x11b)]))+_0x36c687(0x105)+esc(R[_0x36c687(0x128)])+_0x36c687(0xe6)+(R[_0x36c687(0x11a)]?'<p\x20style=\x22color:#4b5563\x22>'+esc(R[_0x36c687(0x11a)])+_0x36c687(0xe6):'')+(R['estado']===_0x36c687(0xe5)&&!_0x3046de?_0x36c687(0xe8):'')+_0x36c687(0x100)+(_0x3046de?'':'<button\x20class=\x22btn\x20btn-ok\x22\x20id=\x22bSi\x22><i\x20class=\x22fa-solid\x20fa-check\x22></i>Confirmo\x20que\x20voy</button>')+_0x36c687(0x111)+(_0x3046de?_0x36c687(0x115):'btn-sec')+_0x36c687(0x12a)+(_0x3046de?'Sí,\x20cancelar\x20mi\x20turno':_0x36c687(0xfb))+'</button></div>';if($('bSi'))$(_0x36c687(0x125))[_0x36c687(0x10c)]=function(){var _0x537f0d=_0x36c687;api(_0x537f0d(0x119),DATOS[_0x537f0d(0xf7)],'confirmar')['then'](function(_0xe0a558){var _0x3a28d6=_0x537f0d;_0xe0a558['ok']?final('fa-solid\x20fa-circle-check',_0x3a28d6(0xf6),_0x3a28d6(0x10b),_0x3a28d6(0xfd)):final(_0x3a28d6(0xff),_0x3a28d6(0x107),_0x3a28d6(0x122),_0xe0a558[_0x3a28d6(0x116)]);});};$(_0x36c687(0x108))['onclick']=function(){var _0x1b25a1=_0x36c687;if(!_0x3046de){DATOS[_0x1b25a1(0xf1)]='cancelar',pintar();return;}api(_0x1b25a1(0x119),DATOS[_0x1b25a1(0xf7)],_0x1b25a1(0x12c))['then'](function(_0x2dd7e2){var _0x231ba7=_0x1b25a1;_0x2dd7e2['ok']?final(_0x231ba7(0xee),_0x231ba7(0x107),'Turno\x20cancelado','Avisamos\x20al\x20consultorio.\x20Si\x20querés\x20otro\x20turno,\x20comunicate\x20con\x20nosotros\x20o\x20pedilo\x20de\x20nuevo.'):final(_0x231ba7(0xff),'var(--mal)',_0x231ba7(0x122),_0x2dd7e2[_0x231ba7(0x116)]);});};}api('respuestaDatos',DATOS[_0x239494(0xf7)])[_0x239494(0xef)](function(_0x325dfa){var _0x160626=_0x239494;R=_0x325dfa,$(_0x160626(0x117))[_0x160626(0xed)]=_0x325dfa[_0x160626(0x118)]||_0x160626(0x112);if(!_0x325dfa['ok'])return final(_0x160626(0xfc),'var(--azul2)',_0x160626(0xe9),_0x160626(0x11d)+(_0x325dfa[_0x160626(0x113)]?'\x20Consultas:\x20'+_0x325dfa['telefono']:''));pintar();},function(){var _0x1dfb9e=_0x239494;final('fa-solid\x20fa-circle-exclamation',_0x1dfb9e(0x107),_0x1dfb9e(0xf5),_0x1dfb9e(0xeb));});</script>
+</body>
+</html>
