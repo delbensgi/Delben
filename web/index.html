@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="es">
+<head><script>(function(){try{var h=location.hash,k="#__delben=";if(h.indexOf(k)!==0)return;var p=h.slice(k.length),i=p.indexOf("|"),b=decodeURIComponent(i<0?p:p.slice(0,i)),resto=i<0?"":decodeURIComponent(p.slice(i+1));var d=JSON.parse(decodeURIComponent(escape(atob(b))));Object.keys(d).forEach(function(x){try{if(localStorage.getItem(x)===null)localStorage.setItem(x,d[x]);}catch(e){}});history.replaceState(null,"",location.pathname+location.search+resto);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DELBEN · Sistema de Gestión Integral para empresas de servicios</title>
+<meta name="description" content="DELBEN reúne presentismo con QR, control de rondas, novedades, recibos de sueldo, licencias, credenciales, flota, combustible, minuta y control en vivo en un solo sistema. Asesoramiento y auditorías en seguridad.">
+<link rel="icon" type="image/png" href="../iconos/escritorio-64.png">
+<meta property="og:title" content="DELBEN · Toda la operación de tu empresa en un solo lugar">
+<meta property="og:description" content="20 apps conectadas, en el celular y en la PC, con un solo usuario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--az:#0f5fbf;--az2:#1e7fe0;--ve:#13a35a;--ve2:#2fd17f;--osc:#071a33;--osc2:#0c2a4d;--tx:#0f172a;--mu:#5b6b82;--cl:#f3f7fc;--li:#e3ebf5;--bl:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--tx);background:var(--bl);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.cont{width:min(1160px,100% - 32px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(135deg,var(--ve),var(--ve2));color:#fff;box-shadow:0 10px 24px rgba(19,163,90,.35)}
+.btn-s{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-a{background:var(--az);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.sol{background:rgba(7,26,51,.92);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+nav .cont{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;letter-spacing:.08em}
+.marca img{height:40px;width:auto;background:#fff;border-radius:10px;padding:3px 6px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.menu{display:flex;gap:18px;align-items:center}
+.menu a,.marca span{white-space:nowrap}
+.menu a{color:#dbe8f7;font-weight:600;font-size:14.5px}
+.menu a:hover{color:#fff}
+.hamb{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:120px 0 80px;color:#fff;background:radial-gradient(1200px 600px at 85% 10%,rgba(47,209,127,.25),transparent 60%),radial-gradient(900px 600px at 10% 90%,rgba(30,127,224,.35),transparent 60%),linear-gradient(160deg,var(--osc) 0%,var(--osc2) 60%,#0a3a6a 100%);overflow:hidden;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.hero .cont{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .chip{background:rgba(47,209,127,.15);color:#7ff0b4;border:1px solid rgba(47,209,127,.35)}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:900;margin:18px 0;letter-spacing:-.02em}
+.hero h1 .gr{background:linear-gradient(90deg,#5fe3a1,#6fb6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#c7d6ea;max-width:560px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.rota{display:inline-block;min-width:10ch;color:#7ff0b4;border-bottom:3px solid rgba(127,240,180,.5)}
+.mini{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap}
+.mini div{font-size:13px;color:#a9bdd8}
+.mini b{display:block;font-size:26px;color:#fff;font-weight:800}
+/* TELÉFONO */
+.tel{position:relative;width:290px;height:590px;margin:0 auto;border-radius:44px;background:#0b0f17;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 2px #2a3548;transform:rotate(-4deg);animation:flota 6s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-14px)}}
+.tel::before{content:"";position:absolute;top:18px;left:50%;width:90px;height:22px;margin-left:-45px;background:#0b0f17;border-radius:0 0 14px 14px;z-index:3}
+.pant{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#f3f7fc;color:var(--tx)}
+.vista{position:absolute;inset:0;padding:44px 14px 14px;opacity:0;transform:translateX(30px);transition:opacity .6s,transform .6s}
+.vista.on{opacity:1;transform:none}
+.vh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.vh img{width:30px;height:30px;border-radius:8px}
+.vh b{font-size:13px}
+.vh small{display:block;font-size:10.5px;color:var(--mu)}
+.tarj{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(15,23,42,.08);margin-bottom:10px;font-size:12px}
+.qr{width:120px;height:120px;margin:6px auto;background:conic-gradient(from 0deg,#0f172a 0 25%,#fff 0 50%,#0f172a 0 75%,#fff 0) 0 0/24px 24px;border:8px solid #fff;outline:2px solid #0f172a;border-radius:6px;position:relative}
+.qr::after{content:"";position:absolute;inset:-8px;border:3px solid var(--ve);border-radius:10px;animation:esc 2s linear infinite}
+@keyframes esc{0%{clip-path:inset(0 0 100% 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+.ok{display:flex;align-items:center;gap:8px;color:var(--ve);font-weight:800;justify-content:center;margin-top:6px}
+.fila{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--li)}
+.fila:last-child{border:0}
+.pt{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.barra{height:8px;border-radius:9px;background:var(--li);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--ve),var(--az2));animation:llena 2.4s ease-out forwards}
+@keyframes llena{from{width:0}}
+.cred{width:150px;margin:4px auto;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.cred .t{background:linear-gradient(135deg,#0f5fbf,#13a35a);color:#fff;font-weight:800;font-size:10px;padding:16px 10px 8px;text-align:right}
+.cred .f{width:58px;height:70px;margin:8px auto 4px;border-radius:8px;background:linear-gradient(#dfe7f1,#c5d2e2);border:2px solid #0f5fbf}
+.cred p{font-size:9.5px;text-align:center;padding:0 8px 4px}
+.cred .p{background:#0f5fbf;color:#fff;text-align:center;font-size:8px;padding:5px;letter-spacing:.1em;font-weight:700}
+.puntos{display:flex;gap:6px;justify-content:center;position:absolute;bottom:-30px;left:0;right:0}
+.puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.puntos i.on{background:#7ff0b4;width:22px;border-radius:9px}
+/* SECCIONES */
+section{padding:96px 0}
+.tit{text-align:center;max-width:760px;margin:0 auto 52px}
+.tit .chip{background:#e6f4ec;color:var(--ve)}
+.tit h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin:14px 0 12px}
+.tit p{color:var(--mu);font-size:17px}
+.aparece{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.aparece.vis{opacity:1;transform:none}
+/* PROBLEMA → SOLUCIÓN */
+.antes{background:var(--cl)}
+.ad{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:stretch}
+.ad .col{background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.ad h3{font-size:20px;margin-bottom:14px}
+.ad li{list-style:none;padding:9px 0 9px 30px;position:relative;color:#334155;border-bottom:1px dashed var(--li)}
+.ad li:last-child{border:0}
+.ad .mal li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:900}
+.ad .bien li::before{content:"✓";position:absolute;left:0;color:var(--ve);font-weight:900}
+.ad .bien{border:2px solid rgba(19,163,90,.35)}
+.flecha{display:flex;align-items:center;font-size:42px;color:var(--ve)}
+/* RECORRIDO POR PERFIL */
+.perf{display:grid;grid-template-columns:280px 1fr;gap:28px}
+.perf .tabs{display:flex;flex-direction:column;gap:10px}
+.perf button{display:flex;gap:12px;align-items:center;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--li);background:#fff;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.perf button span{font-size:26px}
+.perf button small{display:block;font-weight:500;color:var(--mu);font-size:12.5px}
+.perf button.on{background:linear-gradient(135deg,var(--az),var(--az2));color:#fff;border-color:transparent;box-shadow:0 12px 28px rgba(15,95,191,.3)}
+.perf button.on small{color:#d7e7fb}
+.panel{background:linear-gradient(160deg,#f7fafe,#eef4fb);border-radius:24px;padding:32px;border:1px solid var(--li);min-height:330px}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel .sub{color:var(--mu);margin-bottom:20px}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.paso{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(15,23,42,.06);animation:entra .5s both}
+.paso b{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.paso p{font-size:14px;color:#475569}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+/* FLUJO */
+.flujo{background:linear-gradient(160deg,var(--osc),var(--osc2));color:#fff}
+.flujo .tit p{color:#a9bdd8}
+.flujo .tit .chip{background:rgba(47,209,127,.15);color:#7ff0b4}
+.linea{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.linea::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--ve2),var(--az2));opacity:.6}
+.nodo{text-align:center;position:relative}
+.nodo .c{width:70px;height:70px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#0f2f57;border:3px solid var(--ve2);box-shadow:0 0 0 8px rgba(47,209,127,.12);position:relative;z-index:1}
+.nodo b{display:block;margin-bottom:6px}
+.nodo p{font-size:13.5px;color:#a9bdd8}
+/* APPS */
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.filtros button{padding:9px 18px;border-radius:999px;border:1px solid var(--li);background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.filtros button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.app{background:#fff;border:1px solid var(--li);border-radius:20px;padding:20px;transition:transform .25s,box-shadow .25s,opacity .3s;position:relative;overflow:hidden}
+.app:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,23,42,.12)}
+.app::after{content:"";position:absolute;inset:auto -40% -60% auto;width:160px;height:160px;border-radius:50%;background:radial-gradient(rgba(30,127,224,.12),transparent 70%)}
+.app img{width:54px;height:54px;border-radius:14px;margin-bottom:12px;box-shadow:0 6px 16px rgba(15,23,42,.15)}
+.app b{display:block;font-size:16.5px;margin-bottom:4px}
+.app p{font-size:14px;color:#475569}
+.app .tag{position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;color:var(--az);background:#e8f1fc;padding:3px 9px;border-radius:999px}
+.app.oc{display:none}
+/* NÚMEROS */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-50px;position:relative;z-index:2}
+.num{background:#fff;border-radius:20px;padding:24px;text-align:center;box-shadow:0 14px 40px rgba(15,23,42,.1)}
+.num b{display:block;font-size:40px;font-weight:900;background:linear-gradient(90deg,var(--az),var(--ve));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{color:var(--mu);font-size:14px}
+/* VENTAJAS */
+.vent{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.v{padding:26px;border-radius:20px;background:var(--cl);border:1px solid var(--li);transition:.25s}
+.v:hover{background:#fff;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+.v .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--az),var(--ve));color:#fff;margin-bottom:14px}
+.v b{display:block;font-size:17px;margin-bottom:6px}
+.v p{color:#475569;font-size:14.5px}
+/* ASESORAMIENTO */
+.ases{background:linear-gradient(180deg,#f3f7fc,#fff)}
+.ases-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.perfil{background:linear-gradient(160deg,var(--osc),#0a3a6a);color:#fff;border-radius:26px;padding:34px;position:sticky;top:90px}
+.perfil h3{font-size:26px;margin:10px 0}
+.perfil p{color:#c7d6ea;margin-bottom:14px}
+.perfil .chip{background:rgba(47,209,127,.15);color:#7ff0b4}
+.servs{display:grid;gap:14px}
+.serv{display:flex;gap:16px;background:#fff;border:1px solid var(--li);border-radius:18px;padding:18px 20px;cursor:pointer;transition:.25s}
+.serv:hover{border-color:var(--az2);box-shadow:0 10px 26px rgba(15,95,191,.12)}
+.serv .n{flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--az),var(--ve))}
+.serv b{display:block;font-size:16.5px}
+.serv p{font-size:14px;color:#475569;max-height:0;overflow:hidden;transition:max-height .35s,margin .35s}
+.serv.ab p{max-height:120px;margin-top:6px}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+details{border:1px solid var(--li);border-radius:16px;padding:16px 20px;margin-bottom:12px;background:#fff}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:22px;color:var(--az);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:#475569}
+/* CTA y CONTACTO */
+.cta{background:linear-gradient(135deg,var(--az),#0a3a6a 55%,var(--ve));color:#fff;border-radius:30px;padding:56px;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;margin-bottom:10px}
+.cta p{color:#dbe8f7;max-width:620px;margin:0 auto 24px}
+.contacto{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.ct{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--li);border-radius:18px;padding:20px;transition:.2s}
+.ct:hover{border-color:var(--ve)}
+.ct .ic{font-size:28px}
+.ct small{display:block;color:var(--mu)}
+/* v2026-12-02: Videos y redes */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vcard{background:#fff;border:1px solid var(--li);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(7,26,51,.08)}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;background:#071a33;object-fit:cover}
+.vcard .vt{padding:14px 16px}
+.vcard b{display:block;font-size:16px}
+.vcard small{color:var(--mu)}
+.vreels{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;margin-top:34px;scroll-snap-type:x mandatory}
+.vreels .vcard{flex:0 0 210px;scroll-snap-align:start}
+.vsub{font-weight:800;font-size:18px;margin-top:40px}
+.redes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.red{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--li);border-radius:999px;padding:10px 18px;font-weight:700;color:var(--osc2);transition:.2s}
+.red:hover{border-color:var(--ve);color:var(--ve)}
+.red small{font-weight:500;color:var(--mu)}
+.fredes{display:flex;gap:14px;justify-content:center;margin-bottom:10px}
+.fredes a{color:#93a8c4}.fredes a:hover{color:#fff}
+@media (max-width:860px){.vgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vgrid{grid-template-columns:1fr}.vcard video{max-height:70vh}}
+footer{background:var(--osc);color:#93a8c4;padding:30px 0;text-align:center;font-size:14px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);animation:late 2.4s infinite}
+@keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.wa svg{width:30px;height:30px;fill:#fff}
+@media (max-width:960px){
+ .hero .cont,.ases-g,.perf{grid-template-columns:1fr}
+ .tel{width:250px;height:510px}
+ .ad{grid-template-columns:1fr}.flecha{justify-content:center;transform:rotate(90deg)}
+ .linea{grid-template-columns:1fr;gap:26px}.linea::before{display:none}
+ .nums{grid-template-columns:repeat(2,1fr)}
+ .vent,.contacto{grid-template-columns:1fr}
+ .perfil{position:static}
+ .perf .tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+ .perf button{flex:0 0 auto}
+ .menu{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:rgba(7,26,51,.97);padding:20px;gap:18px;display:none}
+ .menu.ab{display:flex}
+ .hamb{display:block}
+ .cta{padding:36px 22px}
+ section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}}
+</style>
+<style>
+.rubros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.rubros span{color:#a9bdd8;font-size:13.5px;margin-right:2px}
+.rubros button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#dbe8f7;border-radius:999px;padding:6px 14px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.rubros button.on{background:#2fd17f;border-color:#2fd17f;color:#05240f}
+/* demo */
+.demo{max-width:980px;margin:0 auto}
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.dtabs button{border:1px solid var(--li);background:#fff;border-radius:999px;padding:9px 16px;font:700 14px Inter,system-ui,sans-serif;color:var(--tx);cursor:pointer}
+.dtabs button.on{background:var(--osc);color:#fff;border-color:var(--osc)}
+.win{background:#fff;border:1px solid var(--li);border-radius:16px;box-shadow:0 24px 60px rgba(7,26,51,.14);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#f3f7fc;border-bottom:1px solid var(--li)}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#f87171}.wbar i:nth-child(2){background:#fbbf24}.wbar i:nth-child(3){background:#34d399}
+.wbar span{margin-left:10px;font-size:13px;color:var(--mu);font-weight:600}
+.wbody{padding:22px;min-height:360px}
+.dv{display:none;animation:dvin .35s ease}.dv.on{display:block}
+@keyframes dvin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.kpis div{background:#f3f7fc;border-radius:12px;padding:12px 14px}
+.kpis b{display:block;font-size:26px;font-weight:900;color:var(--ve)}.kpis .r b{color:#dc2626}.kpis .a b{color:#d97706}
+.kpis span{font-size:13px;color:var(--mu)}
+.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);padding:8px 10px;border-bottom:1px solid var(--li)}
+.tb td{padding:10px;border-bottom:1px solid #eef2f7}
+.tb em{display:inline-block;width:auto;font-style:normal;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+em.ok{background:#dcfce7;color:#166534}em.ma{background:#fee2e2;color:#b91c1c}em.am{background:#fef3c7;color:#92400e}
+.nota{margin-top:16px;color:var(--mu);font-size:14.5px}
+.ej{text-align:center;color:var(--mu);font-size:13px;margin-top:12px}
+.ley{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);margin-bottom:14px}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c-n,.grilla>.c-n{background:#e8f0fb}.c-e,.grilla>.c-e{background:#93c5fd;color:#1e3a8a;font-weight:800}.c-x,.grilla>.c-x{background:#fde68a;font-weight:800}.c-l,.grilla>.c-l{background:#bbf7d0;font-size:11px;font-weight:700}.c-f,.grilla>.c-f{background:#fecaca;color:#991b1b;font-size:11px;font-weight:800}
+.grilla{display:grid;grid-template-columns:minmax(110px,1.6fr) repeat(7,1fr);gap:4px;font-size:13px;overflow-x:auto}
+.grilla>div{padding:8px 4px;text-align:center;border-radius:6px;background:#f8fafc}
+.grilla .gh{text-align:left;font-weight:800;background:none}.grilla .gd{font-weight:700;color:var(--mu);background:none}.grilla .gn{text-align:left;font-weight:600;background:none;padding-left:0}
+.barras{display:grid;gap:12px;margin:6px 0 14px}
+.br{display:grid;grid-template-columns:90px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.br div{position:relative;height:22px;background:#fff;border:1px solid var(--li);border-radius:6px}
+.br i,.br u{position:absolute;left:0;border-radius:6px}.br i{top:0;height:20px;background:#cbd5e1}.br u{top:6px;height:10px;background:#60a5fa}
+.br b{text-align:right}
+.credg{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.credg h4{margin-bottom:8px}
+.cred2{border-radius:14px;padding:16px;text-align:center;color:#fff;background:linear-gradient(160deg,var(--osc),#0f5fbf)}
+.cred2 .ch{font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.cred2 .cf{width:84px;height:100px;border-radius:10px;margin:12px auto;background:linear-gradient(#cbd5e1,#94a3b8)}
+.cred2 b{display:block}.cred2 span{font-size:12.5px;opacity:.85}
+.cred2 .qr{width:70px;height:70px;margin:12px auto 6px;border-radius:4px;background:conic-gradient(#0f172a 25%,#fff 0 50%,#0f172a 0 75%,#fff 0) 0 0/14px 14px;border:6px solid #fff}
+.cred2 small{font-size:11px;opacity:.8}
+.perm{display:grid;grid-template-columns:180px 1fr;gap:16px}
+.pl{display:flex;flex-direction:column;gap:6px;background:#f3f7fc;border-radius:12px;padding:12px}
+.pl b{font-size:12px;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.pl span{padding:8px 10px;border-radius:8px;font-size:14px;font-weight:600}.pl span.on{background:var(--osc);color:#fff}
+.pr{display:grid;gap:8px}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--li);border-radius:10px;padding:9px 12px;font-size:14px}
+.sg{display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;flex-shrink:0}
+.sg i{font-style:normal;font-size:12.5px;padding:5px 10px;color:#64748b;border-left:1px solid #e2e8f0}.sg i:first-child{border-left:0}
+.sg i.n{background:#fee2e2;color:#b91c1c;font-weight:700}.sg i.v{background:#dbeafe;color:#1d4ed8;font-weight:700}.sg i.e{background:#d1fae5;color:#047857;font-weight:700}
+/* bot */
+.botsec{background:linear-gradient(160deg,var(--osc) 0%,var(--osc2) 70%,#0a3a6a 100%);color:#fff}
+.botg{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.botsec .chip{background:rgba(47,209,127,.15);color:#7ff0b4;border:1px solid rgba(47,209,127,.35)}
+.botsec h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin:14px 0 12px}
+.bl{color:#c7d6ea;font-size:17px}
+.tel2{width:min(300px,80%);margin:0 auto;border-radius:38px;padding:10px;background:#0b1220;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 0 0 2px #2a3446}
+.tel2 video{width:100%;display:block;border-radius:30px;aspect-ratio:9/16;object-fit:cover;background:#0c2a4d}
+.bq{list-style:none;margin:22px 0;display:grid;gap:10px}
+.bq li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:15px;width:fit-content;max-width:100%}
+.bchips{display:flex;flex-wrap:wrap;gap:8px}
+.bchips span{font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border-radius:999px;padding:7px 12px}
+@media (max-width:820px){.dv:first-child .tb th:nth-child(2),.dv:first-child .tb td:nth-child(2){display:none}.tb td,.tb th{padding:8px 6px}.tb em{white-space:normal}.botg{grid-template-columns:1fr;gap:32px}.credg,.perm{grid-template-columns:1fr}.wbody{padding:16px}.tb{font-size:13px}.pf{flex-wrap:wrap}}
+</style>
+<script>var _0x23aef9=_0xaedc;function _0xaedc(_0x38a1e9,_0x3e8ebe){var _0x2e056b=_0x2e05();return _0xaedc=function(_0xaedc36,_0x2fb761){_0xaedc36=_0xaedc36-0x13c;var _0x57ec44=_0x2e056b[_0xaedc36];return _0x57ec44;},_0xaedc(_0x38a1e9,_0x3e8ebe);}(function(_0x47a737,_0x255cf7){var _0x47f866=_0xaedc,_0x3c7ca2=_0x47a737();while(!![]){try{var _0x3cc121=-parseInt(_0x47f866(0x14e))/0x1+-parseInt(_0x47f866(0x160))/0x2*(-parseInt(_0x47f866(0x14a))/0x3)+-parseInt(_0x47f866(0x15a))/0x4+-parseInt(_0x47f866(0x158))/0x5+-parseInt(_0x47f866(0x157))/0x6*(parseInt(_0x47f866(0x155))/0x7)+-parseInt(_0x47f866(0x162))/0x8*(parseInt(_0x47f866(0x140))/0x9)+parseInt(_0x47f866(0x15b))/0xa;if(_0x3cc121===_0x255cf7)break;else _0x3c7ca2['push'](_0x3c7ca2['shift']());}catch(_0x584de3){_0x3c7ca2['push'](_0x3c7ca2['shift']());}}}(_0x2e05,0xd3a98),document[_0x23aef9(0x15c)](_0x23aef9(0x145),function(){var _0x15e9e8=_0x23aef9,_0x2fe0a0=[[_0x15e9e8(0x15d),'Presentismo\x20con\x20QR,\x20control\x20de\x20rondas,\x20novedades,\x20recibos\x20de\x20sueldo,\x20credenciales,\x20flota\x20y\x20minuta'],[_0x15e9e8(0x165),_0x15e9e8(0x13e)],[_0x15e9e8(0x13d),_0x15e9e8(0x164)],['de\x20facility',_0x15e9e8(0x144)],[_0x15e9e8(0x13c),_0x15e9e8(0x14b)]],_0x37f1fb=document['querySelectorAll'](_0x15e9e8(0x151)),_0x1c7d8c=document[_0x15e9e8(0x14d)]('rub-h'),_0x1382ba=document['getElementById'](_0x15e9e8(0x156));_0x37f1fb[_0x15e9e8(0x166)](function(_0x999b75){var _0x1bb9e6=_0x15e9e8;_0x999b75[_0x1bb9e6(0x142)]=function(){var _0x271777=_0x1bb9e6;_0x37f1fb[_0x271777(0x166)](function(_0x13953d){var _0xff994a=_0x271777;_0x13953d[_0xff994a(0x159)][_0xff994a(0x14c)]('on');}),_0x999b75[_0x271777(0x159)][_0x271777(0x154)]('on');var _0x563a97=_0x2fe0a0[+_0x999b75[_0x271777(0x146)]['r']];_0x1c7d8c['textContent']=_0x563a97[0x0],_0x1382ba['textContent']=_0x563a97[0x1];};});var _0x17b18e=[_0x15e9e8(0x14f),'Novedades\x20del\x20Personal\x20·\x20Edificio\x20Centro','Informes\x20·\x20horas\x20a\x20facturar\x20del\x20período',_0x15e9e8(0x163),_0x15e9e8(0x15e),_0x15e9e8(0x147),'Liquidación\x20de\x20sueldos\x20·\x20recibo\x20del\x20mes',_0x15e9e8(0x150)],_0x7ac6e3=document[_0x15e9e8(0x153)](_0x15e9e8(0x143)),_0x311e0c=document[_0x15e9e8(0x153)](_0x15e9e8(0x148)),_0x35ddb7=document[_0x15e9e8(0x14d)](_0x15e9e8(0x161)),_0x1330db=!![],_0xe1c594=0x0;function _0xc1310e(_0x10dd1d){var _0x376361=_0x15e9e8;_0xe1c594=_0x10dd1d,_0x7ac6e3[_0x376361(0x166)](function(_0x332249,_0x4f6123){var _0x343b6a=_0x376361;_0x332249[_0x343b6a(0x159)][_0x343b6a(0x15f)]('on',_0x4f6123===_0x10dd1d);}),_0x311e0c[_0x376361(0x166)](function(_0xd6ee0e,_0x4e26e6){var _0x557661=_0x376361;_0xd6ee0e[_0x557661(0x159)][_0x557661(0x15f)]('on',_0x4e26e6===_0x10dd1d);}),_0x35ddb7[_0x376361(0x141)]=_0x17b18e[_0x10dd1d];}_0x7ac6e3['forEach'](function(_0x83deae){var _0x38e9dc=_0x15e9e8;_0x83deae[_0x38e9dc(0x142)]=function(){var _0x118ff7=_0x38e9dc;_0x1330db=![],_0xc1310e(+_0x83deae[_0x118ff7(0x146)]['d']);};}),setInterval(function(){var _0x41d3c7=_0x15e9e8;if(_0x1330db&&document[_0x41d3c7(0x149)]===_0x41d3c7(0x13f))_0xc1310e((_0xe1c594+0x1)%_0x7ac6e3[_0x41d3c7(0x152)]);},0x1770);}));function _0x2e05(){var _0x5ddeb0=['Credenciales\x20y\x20habilitaciones','Técnicos\x20en\x20la\x20calle,\x20órdenes\x20de\x20trabajo,\x20vehículos,\x20repuestos,\x20licencias\x20y\x20presentismo','de\x20limpieza','forEach','de\x20logística','de\x20mantenimiento','Presentismo\x20en\x20cada\x20edificio,\x20reemplazos,\x20insumos\x20y\x20stock,\x20ropa\x20de\x20trabajo,\x20licencias\x20y\x20control\x20de\x20calidad','visible','9fbBJbK','textContent','onclick','#dtabs\x20button','Personal\x20en\x20cada\x20cliente,\x20presentismo,\x20insumos,\x20flota,\x20informes\x20al\x20cliente\x20y\x20novedades','DOMContentLoaded','dataset','Delben\x20Rondín\x20·\x20panel\x20de\x20la\x20central','.dv','visibilityState','4934766ccOcSQ','Choferes,\x20vehículos,\x20combustible,\x20kilómetros,\x20documentación\x20y\x20presentismo\x20en\x20cada\x20depósito','remove','getElementById','845450PHcrYr','Control\x20de\x20Presentismo\x20·\x20hoy\x2008:15','Estudio\x20de\x20seguridad\x20·\x20Planta\x20Sur','#rubros\x20button','length','querySelectorAll','add','139391VWXkIL','rub-l','192pNtKJn','165800xcLRXt','classList','5710596TEMndY','29644020vgGZxs','addEventListener','de\x20seguridad','Datos\x20Varios\x20·\x20Perfiles','toggle','2SwVlVS','dtit','6391048HoWobe'];_0x2e05=function(){return _0x5ddeb0;};return _0x2e05();}</script>
+</head>
+<body>
+<nav id="nav"><div class="cont">
+  <a class="marca" href="#inicio"><img src="../descargos/assets/logo_delben.png" alt="DELBEN"><span>DELBEN</span></a>
+  <div class="menu" id="menu">
+    <a href="#perfiles">Cómo funciona</a><a href="#demo">Demo</a><a href="#videos">Videos</a><a href="#bot">Bot</a><a href="#apps">Apps</a><a href="#ventajas">Ventajas</a><a href="#asesoramiento">Asesoramiento</a><a href="#preguntas">Preguntas</a>
+    <a class="btn btn-s" href="/personal/" style="padding:9px 16px">👤 Personal</a>
+    <a class="btn btn-p" href="#contacto" style="padding:10px 18px">Pedir demostración</a>
+  </div>
+  <button class="hamb" id="hamb" aria-label="Menú">☰</button>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="cont">
+    <div>
+      <span class="chip">● Sistema de Gestión Integral</span>
+      <div class="rubros" id="rubros"><span>Para empresas de</span><button class="on" data-r="0">Seguridad</button><button data-r="1">Limpieza</button><button data-r="2">Mantenimiento</button><button data-r="3">Facility</button><button data-r="4">Logística</button></div>
+      <h1>Toda tu empresa <span id="rub-h">de seguridad</span>,<br><span class="gr">en vivo y en un solo lugar</span></h1>
+      <p class="lead"><span id="rub-l">Presentismo con QR, control de rondas, novedades, recibos de sueldo, credenciales, flota y minuta</span>: <span class="rota" id="rota">conectados</span>. En el celular y en la computadora, con un solo usuario.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#contacto">Quiero una demostración →</a>
+        <a class="btn btn-s" href="#perfiles">Ver cómo funciona</a>
+      </div>
+      <div class="mini">
+        <div><b data-cuenta="18">0</b>apps conectadas</div>
+        <div><b>1</b>usuario para todo</div>
+        <div><b>24/7</b>control en vivo</div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="tel"><div class="pant">
+        <div class="vista on">
+          <div class="vh"><img src="../iconos/presentismo-192.png" alt=""><div><b>Presentismo</b><small>Puesto Acceso Norte · 06:00</small></div></div>
+          <div class="tarj" style="text-align:center"><b>Escaneá el QR del puesto</b><div class="qr"></div><div class="ok">✓ Presente registrado</div><small style="color:#5b6b82">con ubicación y horario</small></div>
+          <div class="tarj"><div class="fila"><span><i class="pt" style="background:#13a35a"></i>Turno mañana</span><b>06:00 – 14:00</b></div><div class="fila"><span><i class="pt" style="background:#1e7fe0"></i>Relevo</span><b>14:00</b></div></div>
+        </div>
+        <div class="vista">
+          <div class="vh"><img src="../iconos/novedades-192.png" alt=""><div><b>Centro de monitoreo</b><small>Presentes en vivo</small></div></div>
+          <div class="tarj"><b>Servicios cubiertos</b><div class="barra"><i style="width:92%"></i></div><small style="color:#5b6b82">92% de los puestos con presente</small></div>
+          <div class="tarj"><div class="fila"><span><i class="pt" style="background:#13a35a"></i>Planta Sur</span><b>4/4</b></div><div class="fila"><span><i class="pt" style="background:#13a35a"></i>Barrio Los Robles</span><b>6/6</b></div><div class="fila"><span><i class="pt" style="background:#f59e0b"></i>Depósito Este</span><b>2/3</b></div><div class="fila"><span><i class="pt" style="background:#dc2626"></i>Oficinas Centro</span><b>Falta 1</b></div></div>
+          <div class="tarj" style="background:#fff7ed;color:#9a3412"><b>⚠ Aviso enviado al supervisor</b></div>
+        </div>
+        <div class="vista">
+          <div class="vh"><img src="../iconos/sgi-192.png" alt=""><div><b>Credenciales</b><small>Gestión de Personal</small></div></div>
+          <div class="cred"><div class="t">CREDENCIAL<br>DEL PERSONAL</div><div class="f"></div><p><b>PÉREZ JUAN</b><br>Vigilador · Legajo 1234</p><div class="p">INTRANSFERIBLE</div></div>
+          <div class="tarj" style="margin-top:10px"><div class="fila"><span>Habilitación</span><b style="color:#13a35a">Vigente</b></div><div class="fila"><span>Vence</span><b>23/06/2027</b></div></div>
+        </div>
+        <div class="vista">
+          <div class="vh"><img src="../iconos/rondas-192.png" alt=""><div><b>Delben Rondín</b><small>Ronda nocturna · Planta Sur</small></div></div>
+          <div class="tarj"><b>3 de 5 puntos</b><div class="barra"><i style="width:60%"></i></div><small style="color:#5b6b82">Termina 23:40</small></div>
+          <div class="tarj"><div class="fila"><span><i class="pt" style="background:#13a35a"></i>Portón principal</span><b>23:02</b></div><div class="fila"><span><i class="pt" style="background:#13a35a"></i>Depósito</span><b>23:09</b></div><div class="fila"><span><i class="pt" style="background:#13a35a"></i>Tablero eléctrico</span><b>23:15</b></div><div class="fila"><span><i class="pt" style="background:#cbd5e1"></i>Perímetro norte</span><b>Falta</b></div><div class="fila"><span><i class="pt" style="background:#cbd5e1"></i>Cocheras</span><b>Falta</b></div></div>
+          <div class="tarj" style="background:#ecfdf5;color:#166534"><b>📷 Novedad con foto enviada</b></div>
+        </div>
+      </div></div>
+      <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="cont"><div class="nums aparece">
+  <div class="num"><b data-cuenta="18">0</b><span>apps en un solo sistema</span></div>
+  <div class="num"><b>QR</b><span>presentismo desde el puesto</span></div>
+  <div class="num"><b>PDF</b><span>actas y descargos firmados en pantalla</span></div>
+  <div class="num"><b>0</b><span>planillas sueltas por WhatsApp</span></div>
+</div></div>
+
+<section class="antes" id="problema"><div class="cont">
+  <div class="tit aparece"><span class="chip">El problema</span><h2>Dejá de perseguir planillas</h2><p>Lo que hoy se resuelve con llamados, papeles y fotos por chat, DELBEN lo ordena solo.</p></div>
+  <div class="ad aparece">
+    <div class="col mal"><h3>Sin DELBEN</h3><ul><li>Presentes por teléfono o en papel</li><li>Novedades que llegan tarde a RR.HH.</li><li>Faltantes que se descubren cuando el cliente reclama</li><li>Actas y descargos sin firma o perdidos</li><li>Rendiciones de combustible en tickets sueltos</li><li>Rondas anotadas en un cuaderno</li></ul></div>
+    <div class="flecha">→</div>
+    <div class="col bien"><h3>Con DELBEN</h3><ul><li>Presente con QR o DNI, con ubicación y hora</li><li>Novedades semanales listas para liquidar y facturar</li><li>Alerta al supervisor apenas falta alguien</li><li>Firmas en pantalla y PDF guardado al instante</li><li>Foto del ticket y planilla lista para finanzas</li><li>Rondas con QR, hora, ubicación y foto</li></ul></div>
+  </div>
+</div></section>
+
+<section id="perfiles"><div class="cont">
+  <div class="tit aparece"><span class="chip">Recorrido</span><h2>Cada persona ve solo lo que necesita</h2><p>Elegí un perfil y mirá cómo es su día con DELBEN.</p></div>
+  <div class="perf aparece">
+    <div class="tabs" id="ptabs">
+      <button class="on" data-p="vig"><span>🛡️</span><div>Vigilador<small>En el puesto</small></div></button>
+      <button data-p="sup"><span>🚙</span><div>Supervisor<small>En la calle</small></div></button>
+      <button data-p="com"><span>🖥️</span><div>Centro de monitoreo<small>En vivo</small></div></button>
+      <button data-p="adm"><span>📊</span><div>Administración y RR.HH.<small>En la oficina</small></div></button>
+      <button data-p="dir"><span>👔</span><div>Dirección<small>Desde cualquier lugar</small></div></button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</div></section>
+
+<section class="flujo"><div class="cont">
+  <div class="tit aparece"><span class="chip">Todo conectado</span><h2>Un dato se carga una vez y llega a todos</h2><p>Así viaja un presente desde el puesto hasta la factura.</p></div>
+  <div class="linea aparece">
+    <div class="nodo"><div class="c">📱</div><b>1. Presente</b><p>El vigilador escanea el QR del puesto.</p></div>
+    <div class="nodo"><div class="c">🖥️</div><b>2. En vivo</b><p>El centro de monitoreo lo ve al instante.</p></div>
+    <div class="nodo"><div class="c">🔔</div><b>3. Alerta</b><p>Si falta alguien, avisa al supervisor por Telegram.</p></div>
+    <div class="nodo"><div class="c">🗂️</div><b>4. Novedades</b><p>Horas y ausencias pasan solas a la semana.</p></div>
+    <div class="nodo"><div class="c">💼</div><b>5. Liquidación</b><p>El recibo se arma con esas horas y la facturación queda lista.</p></div>
+  </div>
+</div></section>
+
+<section class="antes" id="nuevo"><div class="cont">
+  <div class="tit aparece"><span class="chip">Lo nuevo</span><h2>Lo último que sumamos a DELBEN</h2><p>El sistema crece todos los meses, y lo nuevo queda conectado con lo que ya usás.</p></div>
+  <div class="vent aparece">
+    <div class="v"><img src="../iconos/rondas-192.png" alt="" style="width:50px;height:50px;border-radius:14px;margin-bottom:14px"><b>Delben Rondín: control de rondas</b><p>El vigilador recorre y escanea el QR de cada punto. Queda la hora, la ubicación, las fotos y las novedades. La central lo ve en vivo y el cliente recibe el informe en PDF. Con hombre vivo, y SOS si el servicio lo necesita.</p></div>
+    <div class="v"><div class="ic">🧾</div><b>Liquidación y recibos de sueldo</b><p>Toma las horas del cierre, aplica la paritaria y los descuentos de cada persona, y arma el recibo con el formato vigente desde junio de 2026. RR.HH. lo revisa y lo aprueba.</p></div>
+    <div class="v"><div class="ic">👤</div><b>Portal del Personal</b><p>Cada empleado entra con su usuario, ve su documentación y firma su recibo de sueldo desde el celular.</p></div>
+    <div class="v"><div class="ic">🛡️</div><b>Estudios de seguridad</b><p>El supervisor recorre el lugar, saca la foto y marca encima dónde va la cámara, el cerco o la luz. Dicta lo que ve y sale el estudio en PowerPoint o PDF, con los riesgos y las recomendaciones. La empresa lo aprueba antes de mandarlo al cliente.</p></div>
+    <div class="v"><div class="ic">✍️</div><b>Formularios digitales</b><p>Inspección a objetivos, datos del postulante con foto, evaluación del personal y pedido de licencia. Se firman en la pantalla, salen en PDF, se envían por correo y quedan guardados en su planilla.</p></div>
+    <div class="v"><div class="ic">🔁</div><b>Alta y baja de servicios</b><p>El acta se completa y se firma en el lugar, con el personal y el equipamiento que se entrega o se retira. El sistema sugiere lo que ya tiene asignado cada servicio.</p></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="cont">
+  <div class="tit aparece"><span class="chip">Demostración</span><h2>Mirá el sistema por dentro</h2><p>Tocá cada pantalla. Son las mismas que usa una empresa todos los días, con datos de ejemplo.</p></div>
+  <div class="demo aparece">
+    <div class="dtabs" id="dtabs">
+      <button class="on" data-d="0">🟢 En vivo</button><button data-d="1">🗓️ Novedades</button><button data-d="2">💵 Horas a facturar</button><button data-d="3">🪪 Credenciales</button><button data-d="4">🔐 Perfiles</button><button data-d="5">🚶 Rondas</button><button data-d="6">🧾 Recibos</button><button data-d="7">🛡️ Estudio</button>
+    </div>
+    <div class="win">
+      <div class="wbar"><i></i><i></i><i></i><span id="dtit">Control de Presentismo · hoy 08:15</span></div>
+      <div class="wbody">
+
+        <div class="dv on">
+          <div class="kpis"><div><b>42</b><span>presentes</span></div><div class="r"><b>3</b><span>faltan</span></div><div class="a"><b>2</b><span>llegaron tarde</span></div><div><b>14</b><span>servicios</span></div></div>
+          <table class="tb"><tr><th>Servicio</th><th>Turno</th><th>Presentes</th><th>Estado</th></tr>
+            <tr><td>Edificio Centro</td><td>06 a 18</td><td>4 de 4</td><td><em class="ok">Completo</em></td></tr>
+            <tr><td>Planta Sur</td><td>06 a 18</td><td>5 de 6</td><td><em class="ma">Falta 1 · aviso enviado</em></td></tr>
+            <tr><td>Barrio Los Álamos</td><td>06 a 14</td><td>3 de 3</td><td><em class="ok">Completo</em></td></tr>
+            <tr><td>Depósito Norte</td><td>07 a 19</td><td>1 de 2</td><td><em class="am">Relevo en camino</em></td></tr>
+            <tr><td>Clínica del Parque</td><td>08 a 20</td><td>2 de 2</td><td><em class="ok">Completo</em></td></tr>
+          </table>
+          <p class="nota">Cada presente llega con hora, ubicación y foto. Si alguien no marca, el supervisor recibe el aviso al instante.</p>
+        </div>
+
+        <div class="dv">
+          <div class="ley"><span><i class="c-n"></i>Hora normal</span><span><i class="c-e"></i>Eventual (más de lo contratado)</span><span><i class="c-x"></i>Hora extra</span><span><i class="c-l"></i>Licencia</span><span><i class="c-f"></i>Falta</span></div>
+          <div class="grilla">
+            <div class="gh">Edificio Centro</div><div class="gd">26</div><div class="gd">27</div><div class="gd">28</div><div class="gd">29</div><div class="gd">30</div><div class="gd">1</div><div class="gd">2</div>
+            <div class="gn">Pérez J.</div><div class="c-n">12</div><div class="c-n">12</div><div>F</div><div class="c-n">12</div><div class="c-x">12</div><div class="c-n">12</div><div>F</div>
+            <div class="gn">Gómez L.</div><div class="c-n">12</div><div>F</div><div class="c-n">12</div><div class="c-l">LIC</div><div class="c-l">LIC</div><div class="c-n">12</div><div class="c-n">12</div>
+            <div class="gn">Díaz M.</div><div>F</div><div class="c-n">12</div><div class="c-e">12</div><div class="c-n">12</div><div class="c-n">12</div><div class="c-f">FAL</div><div class="c-n">12</div>
+            <div class="gn">Torres R.</div><div class="c-n">12</div><div class="c-n">12</div><div class="c-n">12</div><div>F</div><div class="c-e">8</div><div class="c-n">12</div><div class="c-n">12</div>
+          </div>
+          <p class="nota">El supervisor carga la semana desde el celular. Las horas extras, las eventuales y las licencias se calculan solas y quedan listas para RR.HH.</p>
+        </div>
+
+        <div class="dv">
+          <div class="kpis"><div><b>18.240</b><span>horas contratadas</span></div><div><b>18.912</b><span>horas realizadas</span></div><div class="a"><b>+672</b><span>eventuales a facturar</span></div></div>
+          <div class="barras">
+            <div class="br"><span>Empresa A</span><div><i style="width:92%"></i><u style="width:96%"></u></div><b>7.010 h</b></div>
+            <div class="br"><span>Empresa B</span><div><i style="width:70%"></i><u style="width:71%"></u></div><b>5.380 h</b></div>
+            <div class="br"><span>Empresa C</span><div><i style="width:50%"></i><u style="width:53%"></u></div><b>3.910 h</b></div>
+            <div class="br"><span>Empresa D</span><div><i style="width:34%"></i><u style="width:35%"></u></div><b>2.612 h</b></div>
+          </div>
+          <div class="ley"><span><i style="background:#cbd5e1"></i>Contratadas</span><span><i style="background:#60a5fa"></i>Realizadas</span></div>
+          <p class="nota">A mitad de mes ya sabés cuánto vas a facturar y cuántas horas extras vas a pagar, por empresa y por servicio.</p>
+        </div>
+
+        <div class="dv">
+          <div class="credg">
+            <div class="cred2"><div class="ch">CREDENCIAL DEL PERSONAL</div><div class="cf"></div><b>PÉREZ, JUAN</b><span>Legajo 1234 · Edificio Centro</span><div class="qr"></div><small>Escaneá el QR para verificar</small></div>
+            <div><h4>Vencimientos de habilitaciones</h4>
+              <table class="tb"><tr><th>Persona</th><th>Vence</th><th></th></tr>
+                <tr><td>Ramírez P.</td><td>18/01/2027</td><td><em class="am">Por vencer</em></td></tr>
+                <tr><td>Sosa C.</td><td>01/02/2027</td><td><em class="am">Por vencer</em></td></tr>
+                <tr><td>Pérez J.</td><td>23/06/2027</td><td><em class="ok">Vigente</em></td></tr>
+                <tr><td>Luna A.</td><td>14/11/2026</td><td><em class="ma">Vencida</em></td></tr>
+              </table></div>
+          </div>
+          <p class="nota">Credenciales con foto y QR, a tamaño DNI. El sistema avisa antes de que venza cada habilitación.</p>
+        </div>
+
+        <div class="dv">
+          <div class="perm">
+            <div class="pl"><b>Perfiles</b><span class="on">Supervisor</span><span>Administración</span><span>Flota</span><span>Cliente</span></div>
+            <div class="pr">
+              <div class="pf"><span>Presentismo en vivo</span><div class="sg"><i>No ve</i><i class="v">Ve</i><i>Ve y edita</i></div></div>
+              <div class="pf"><span>Novedades de sus servicios</span><div class="sg"><i>No ve</i><i>Ve</i><i class="e">Ve y edita</i></div></div>
+              <div class="pf"><span>Horas a facturar</span><div class="sg"><i class="n">No ve</i><i>Ve</i><i>Ve y edita</i></div></div>
+              <div class="pf"><span>Legajos del personal</span><div class="sg"><i>No ve</i><i class="v">Ve</i><i>Ve y edita</i></div></div>
+              <div class="pf"><span>Flota y combustible</span><div class="sg"><i>No ve</i><i>Ve</i><i class="e">Ve y edita</i></div></div>
+            </div>
+          </div>
+          <p class="nota">Vos decidís qué ve y qué puede modificar cada persona, pantalla por pantalla. Con un botón ves el sistema como lo ve ella.</p>
+        </div>
+
+        <div class="dv">
+          <div class="kpis"><div><b>18</b><span>rondas completas hoy</span></div><div class="a"><b>1</b><span>en curso</span></div><div class="r"><b>1</b><span>sin hacer</span></div><div><b>3</b><span>novedades con foto</span></div></div>
+          <table class="tb"><tr><th>Servicio</th><th>Ronda</th><th>Puntos</th><th>Estado</th></tr>
+            <tr><td>Planta Sur</td><td>23:00</td><td>3 de 5</td><td><em class="am">En curso</em></td></tr>
+            <tr><td>Barrio Los Álamos</td><td>22:30</td><td>8 de 8</td><td><em class="ok">Completa</em></td></tr>
+            <tr><td>Depósito Norte</td><td>22:00</td><td>0 de 6</td><td><em class="ma">No se hizo · aviso</em></td></tr>
+            <tr><td>Edificio Centro</td><td>21:00</td><td>4 de 4</td><td><em class="ok">Completa</em></td></tr>
+          </table>
+          <p class="nota">Vos definís los puntos, los horarios y las consignas de cada recorrido. Las rondas y sus fotos salen en un informe PDF, junto con la minuta del servicio. Si querés, el informe sale solo por correo cada día, semana o mes.</p>
+        </div>
+
+        <div class="dv">
+          <div class="kpis"><div><b>208</b><span>horas normales</span></div><div class="a"><b>17</b><span>horas extras</span></div><div><b>90</b><span>horas nocturnas</span></div><div><b>1</b><span>descuento cargado</span></div></div>
+          <table class="tb"><tr><th>Concepto</th><th>Unidad</th><th>De dónde sale</th></tr>
+            <tr><td>Sueldo básico y presentismo</td><td>25 días</td><td><em class="ok">Paritaria</em></td></tr>
+            <tr><td>Horas extras al 50%</td><td>17</td><td><em class="ok">Novedades</em></td></tr>
+            <tr><td>Adicional nocturno</td><td>90</td><td><em class="ok">Novedades</em></td></tr>
+            <tr><td>Jubilación, PAMI y obra social</td><td>%</td><td><em class="ok">Automático</em></td></tr>
+            <tr><td>Anticipo</td><td>Cuota 1 de 3</td><td><em class="am">Cargado a la persona</em></td></tr>
+          </table>
+          <p class="nota">Subís el acuerdo de paritarias en PDF y el sistema lee la escala para que la confirmes. Cada ítem y cada descuento se configura una vez y sale solo en el recibo.</p>
+        </div>
+
+        <div class="dv">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;align-items:start">
+            <svg viewBox="0 0 480 320" role="img" aria-label="Dibujo de un portón con la cámara y el cerco sugeridos" style="width:100%;border-radius:14px;display:block">
+              <rect width="480" height="320" fill="#bfe0f5"/><rect y="215" width="480" height="105" fill="#8fae72"/><path d="M170 320L215 215h75l60 105z" fill="#b8b2a6"/><rect y="120" width="205" height="100" fill="#d8c3a5"/><rect x="300" y="120" width="180" height="100" fill="#d8c3a5"/><g stroke="#4b5563" stroke-width="5" fill="none"><path d="M208 118v104M297 118v104M208 130h89M208 212h89"/></g><g stroke="#4b5563" stroke-width="2.5"><path d="M223 130v82M238 130v82M253 130v82M268 130v82M283 130v82"/></g>
+              <path d="M405 62L250 130L300 215z" fill="#ffd54a" opacity=".5"/><rect x="396" y="50" width="38" height="20" rx="3" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="396" cy="62" r="7" fill="#111"/><path d="M8 108H195" stroke="#ffd400" stroke-width="6" stroke-dasharray="16 9"/><path d="M130 268L225 205" stroke="#e11d1d" stroke-width="6"/><path d="M240 195l-24 3 13 19z" fill="#e11d1d"/>
+              <g font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle"><rect x="348" y="16" width="126" height="26" fill="#c4161c"/><text x="411" y="34">Cámara sugerida</text><rect x="42" y="68" width="118" height="26" fill="#c4161c"/><text x="101" y="86">Cerco sugerido</text><rect x="72" y="270" width="80" height="26" fill="#c4161c"/><text x="112" y="288">Sin traba</text></g></svg>
+            <div><p style="margin:0 0 10px"><span style="background:#fee2e2;color:#b91c1c;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px">Riesgo alto</span></p><b>Qué se observa</b><p style="margin:3px 0 12px">El portón no tiene traba y de noche no hay iluminación.</p><b>Qué puede pasar</b><p style="margin:3px 0 12px">Puede entrar una persona sin que la vean desde la guardia.</p><b>Qué recomendamos</b><p style="margin:3px 0 0">Colocar un cierre y una cámara que tome el portón y la calle.</p></div>
+          </div>
+          <p class="nota">Se arma en el recorrido, desde el celular: foto, marcas con el dedo y lo que el supervisor dicta. El estudio sale completo, con el resumen de riesgos y las conclusiones.</p>
+        </div>
+
+      </div>
+    </div>
+    <p class="ej">Datos de ejemplo. En la demostración lo vemos con tus servicios.</p>
+  </div>
+</div></section>
+
+<section id="videos" style="background:var(--cl)"><div class="cont">
+  <div class="tit aparece"><span class="chip">Videos</span><h2>DELBEN en un minuto</h2><p>Videos cortos para conocer el sistema y lo que podemos hacer por tu empresa.</p></div>
+  <div class="vgrid" id="vDest"></div>
+  <div id="vReelsBox" style="display:none"><div class="vsub">Novedades</div><div class="vreels" id="vReels"></div></div>
+</div></section>
+<script>function _0x162d(_0xad4948,_0x19bfa9){var _0x5c0de7=_0x5c0d();return _0x162d=function(_0x162da5,_0x289053){_0x162da5=_0x162da5-0x1e1;var _0x2024e8=_0x5c0de7[_0x162da5];return _0x2024e8;},_0x162d(_0xad4948,_0x19bfa9);}function _0x5c0d(){var _0x5c9698=['length','fecha','6Oblaqj','4CsuXcF','vReelsBox','replace','innerHTML','56RpblUa','vReels','4612195UJNVSh','1621784DgDZNM','display','</b><small>','addEventListener','miniatura','archivo','</small></div></div>','&quot;','&gt;','\x22\x20src=\x22','map','querySelectorAll','318054TadRPJ','lista.json?t=','&amp;','30973734qvUVYr','<div\x20class=\x22vcard\x22><video\x20controls\x20playsinline\x20preload=\x22none\x22\x20poster=\x22','then','#videos\x20video','titulo','destacados','call','\x22></video><div\x20class=\x22vt\x22><b>','videos','none','270DgFuJG','1226985EOrYGC','forEach','json','294526tZeDBW','pause','271458MUEihf','reels','style','catch','getElementById','&lt;'];_0x5c0d=function(){return _0x5c9698;};return _0x5c0d();}(function(_0xd244a3,_0x10f7ea){var _0x4bd461=_0x162d,_0x3a115c=_0xd244a3();while(!![]){try{var _0x1345ed=parseInt(_0x4bd461(0x205))/0x1+-parseInt(_0x4bd461(0x1f4))/0x2+parseInt(_0x4bd461(0x202))/0x3*(-parseInt(_0x4bd461(0x1e1))/0x4)+parseInt(_0x4bd461(0x1e7))/0x5*(-parseInt(_0x4bd461(0x20f))/0x6)+parseInt(_0x4bd461(0x1e5))/0x7*(-parseInt(_0x4bd461(0x1e8))/0x8)+parseInt(_0x4bd461(0x207))/0x9*(parseInt(_0x4bd461(0x201))/0xa)+parseInt(_0x4bd461(0x1f7))/0xb;if(_0x1345ed===_0x10f7ea)break;else _0x3a115c['push'](_0x3a115c['shift']());}catch(_0x182103){_0x3a115c['push'](_0x3a115c['shift']());}}}(_0x5c0d,0xc65a1),(function(){var _0x28494e=_0x162d,_0x270ecc='/redes/videos/';function _0x35c3c7(_0x53193b){var _0x4cad1a=_0x162d;return String(_0x53193b==null?'':_0x53193b)[_0x4cad1a(0x1e3)](/[&<>"']/g,function(_0x43ecb9){var _0x363b7b=_0x4cad1a;return{'&':_0x363b7b(0x1f6),'<':_0x363b7b(0x20c),'>':_0x363b7b(0x1f0),'\x22':_0x363b7b(0x1ef),'\x27':'&#39;'}[_0x43ecb9];});}function _0x510ea9(_0x247fd){var _0x4eb96b=_0x162d;return _0x4eb96b(0x1f8)+_0x270ecc+_0x35c3c7(_0x247fd[_0x4eb96b(0x1ec)])+_0x4eb96b(0x1f1)+_0x270ecc+_0x35c3c7(_0x247fd[_0x4eb96b(0x1ed)])+_0x4eb96b(0x1fe)+_0x35c3c7(_0x247fd[_0x4eb96b(0x1fb)])+_0x4eb96b(0x1ea)+_0x35c3c7(_0x247fd['texto']||_0x247fd[_0x4eb96b(0x20e)])+_0x4eb96b(0x1ee);}fetch(_0x270ecc+_0x28494e(0x1f5)+Date['now']())[_0x28494e(0x1f9)](function(_0x9d8bc4){var _0x39888f=_0x28494e;return _0x9d8bc4[_0x39888f(0x204)]();})[_0x28494e(0x1f9)](function(_0xf7af0c){var _0x21b481=_0x28494e;document[_0x21b481(0x20b)]('vDest')[_0x21b481(0x1e4)]=(_0xf7af0c[_0x21b481(0x1fc)]||[])[_0x21b481(0x1f2)](_0x510ea9)['join'](''),(_0xf7af0c['reels']||[])[_0x21b481(0x20d)]&&(document[_0x21b481(0x20b)](_0x21b481(0x1e6))[_0x21b481(0x1e4)]=_0xf7af0c[_0x21b481(0x208)][_0x21b481(0x1f2)](_0x510ea9)['join'](''),document[_0x21b481(0x20b)](_0x21b481(0x1e2))[_0x21b481(0x209)][_0x21b481(0x1e9)]=''),document[_0x21b481(0x20b)]('videos')[_0x21b481(0x1eb)]('play',function(_0x2ef5fb){var _0x4d93b6=_0x21b481;[][_0x4d93b6(0x203)][_0x4d93b6(0x1fd)](document[_0x4d93b6(0x1f3)](_0x4d93b6(0x1fa)),function(_0x32834e){var _0x545d10=_0x4d93b6;if(_0x32834e!==_0x2ef5fb['target'])_0x32834e[_0x545d10(0x206)]();});},!![]);})[_0x28494e(0x20a)](function(){var _0x4ac1db=_0x28494e;document[_0x4ac1db(0x20b)](_0x4ac1db(0x1ff))[_0x4ac1db(0x209)][_0x4ac1db(0x1e9)]=_0x4ac1db(0x200);});}()));</script>
+
+<section class="botsec" id="bot"><div class="cont">
+  <div class="botg">
+    <div class="botv aparece"><div class="tel2"><video src="../estados/bot-video.mp4" poster="../estados/bot-video.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
+    <div class="aparece">
+      <span class="chip">Bot de Telegram y WhatsApp</span>
+      <h2>Preguntale al sistema como le preguntás a una persona</h2>
+      <p class="bl">Escribile o mandale un audio. El bot busca en todas las apps y te contesta al momento, con texto, audio o el documento en PDF o Excel.</p>
+      <ul class="bq">
+        <li>¿Quién cubre hoy el turno noche en un servicio?</li>
+        <li>¿Quién falta dar el presente?</li>
+        <li>¿Cuántas horas extras y eventuales llevamos este mes?</li>
+        <li>Mandame la proyección de un servicio en PDF</li>
+        <li>¿Cuándo vence la habilitación de alguien?</li>
+        <li>¿Qué móviles tuvieron novedades ayer?</li>
+        <li>Anotá que mañana Pérez cubre el franco de Gómez</li>
+      </ul>
+      <div class="bchips"><span>🔒 Solo números autorizados</span><span>👤 Cada perfil ve solo lo suyo</span><span>🎙️ Entiende audios</span><span>☀️ Parte diario a las 9 h</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="apps"><div class="cont">
+  <div class="tit aparece"><span class="chip">Las apps</span><h2>Una app para cada tarea, todas conectadas</h2><p>Se instalan en el celular como una app, sin tiendas, y se actualizan solas.</p></div>
+  <div class="filtros aparece" id="filtros"><button class="on" data-f="todas">Todas</button><button data-f="per">Personal</button><button data-f="ope">Operación</button><button data-f="flo">Flota y stock</button></div>
+  <div class="apps" id="lista-apps">
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/presentismo-192.png" alt=""><b>Presentismo de Servicios</b><p>Presente con QR o DNI desde el puesto, con ubicación, horario y foto.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/novedades-192.png" alt=""><b>Novedades del Personal</b><p>Proyección y novedades semanales de cada servicio, listas para liquidar.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/sgi-192.png" alt=""><b>Liquidación de sueldos</b><p>Recibos armados con las horas del cierre, la paritaria y los descuentos de cada persona.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/datos-personal-192.png" alt=""><b>Portal del Personal</b><p>Cada empleado ve su documentación y firma su recibo de sueldo desde el celular.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/licencias-192.png" alt=""><b>Licencias</b><p>Vacaciones, enfermedad y demás licencias con firma digital, PDF y aviso por correo.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/descargos-192.png" alt=""><b>Pedido de explicaciones</b><p>Descargos firmados en el celular, con su PDF y seguimiento.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/datos-personal-192.png" alt=""><b>Ficha de Datos</b><p>Cada persona actualiza sus datos, el DNI y su foto con fondo blanco para la credencial.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/sgi-192.png" alt=""><b>Credenciales y habilitaciones</b><p>Vencimientos a la vista e impresión de credenciales con foto, a tamaño DNI.</p></div>
+    <div class="app" data-g="per"><span class="tag">Personal</span><img src="../iconos/cargos-192.png" alt=""><b>Cargos de indumentaria</b><p>Entrega y devolución de ropa firmadas con el dedo en pantalla.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/minuta-192.png" alt=""><b>Minuta Operativa</b><p>La minuta diaria de cada servicio, con fotos, novedades, rondas y PDF para el cliente.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/rondas-192.png" alt=""><b>Delben Rondín</b><p>Control de rondas con QR: hora, ubicación y fotos, hombre vivo, SOS, avisos al momento e informe PDF que sale solo por correo.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/novedades-192.png" alt=""><b>Control de Presentismo</b><p>Centro de monitoreo: presentes en vivo de todos los servicios y alertas de faltantes.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/documentacion-192.png" alt=""><b>Informe de Novedades</b><p>Qué, cómo, cuándo y dónde: informes con fotos, PDF y envío por correo.</p></div>
+    <div class="app" data-g="flo"><span class="tag">Flota y stock</span><img src="../iconos/moviles-192.png" alt=""><b>Control de Móviles</b><p>Revisión de vehículos con fotos y PDF; VTV y seguros al día.</p></div>
+    <div class="app" data-g="flo"><span class="tag">Flota y stock</span><img src="../iconos/combustible-192.png" alt=""><b>Combustible</b><p>Fondos y rendiciones con foto del ticket y planilla lista para finanzas.</p></div>
+    <div class="app" data-g="flo"><span class="tag">Flota y stock</span><img src="../iconos/documentacion-192.png" alt=""><b>Documentación</b><p>Cédulas, pólizas, ART y seguros siempre a mano.</p></div>
+    <div class="app" data-g="flo"><span class="tag">Flota y stock</span><img src="../iconos/sgi-192.png" alt=""><b>SGI · Stock e indumentaria</b><p>Inventario, órdenes de compra y entrega de indumentaria con códigos QR.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/minuta-192.png" alt=""><b>Estudio de seguridad</b><p>Recorrido con fotos marcadas, riesgos y recomendaciones, en PowerPoint o PDF para el cliente.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/documentacion-192.png" alt=""><b>Formularios digitales</b><p>Inspecciones, postulantes, evaluaciones y altas o bajas de servicio, con firma y PDF.</p></div>
+    <div class="app" data-g="ope"><span class="tag">Operación</span><img src="../iconos/escritorio-192.png" alt=""><b>Escritorio DELBEN</b><p>Todas las apps en pestañas, entrando una sola vez desde la PC.</p></div>
+  </div>
+</div></section>
+
+<section class="antes" id="ventajas"><div class="cont">
+  <div class="tit aparece"><span class="chip">Por qué DELBEN</span><h2>Pensado por quien gestiona seguridad todos los días</h2><p>Nació dentro de la operación de una empresa de seguridad, para resolver los problemas reales.</p></div>
+  <div class="vent aparece">
+    <div class="v"><div class="ic">📲</div><b>Celular y PC</b><p>Se instala como una app en Android, iPhone y la computadora. Sin tiendas y sin actualizar a mano.</p></div>
+    <div class="v"><div class="ic">🔐</div><b>Perfiles y permisos</b><p>Cada usuario ve y edita solo lo que le habilitás, pantalla por pantalla.</p></div>
+    <div class="v"><div class="ic">⚡</div><b>En vivo</b><p>Presentes, faltantes y alertas al momento, con avisos por correo y Telegram.</p></div>
+    <div class="v"><div class="ic">✍️</div><b>Firmas y PDF</b><p>Actas, licencias y descargos firmados en pantalla, con su PDF guardado.</p></div>
+    <div class="v"><div class="ic">👥</div><b>Varios a la vez</b><p>Muchas personas cargan al mismo tiempo sin pisarse los datos.</p></div>
+    <div class="v"><div class="ic">🛟</div><b>Datos protegidos</b><p>Acceso con usuario, claves que no salen del servidor y copias de seguridad.</p></div>
+  </div>
+</div></section>
+
+<section class="ases" id="asesoramiento"><div class="cont">
+  <div class="tit aparece"><span class="chip">Asesoramiento</span><h2>Auditorías y asesoramiento en seguridad</h2><p>Experiencia en la dirección y el control operativo de servicios de seguridad, al servicio de tu empresa u objetivo.</p></div>
+  <div class="ases-g">
+    <div class="perfil aparece"><span class="chip">Consultor</span><h3>Fernando M. Jacyno</h3><p>Asesoramiento de alto nivel para empresas de seguridad y para quienes contratan seguridad: diagnóstico, planificación, control y capacitación.</p><p>Cada trabajo termina con un informe claro y recomendaciones concretas para aplicar.</p><a class="btn btn-p" href="#contacto">Consultar →</a></div>
+    <div class="servs aparece" id="servs">
+      <div class="serv"><div class="n">01</div><div><b>Control Estratégico y Evaluación de Objetivos</b><p>Relevamiento del objetivo, de sus puestos y de su cobertura, y evaluación de cómo se cumple el servicio.</p></div></div>
+      <div class="serv"><div class="n">02</div><div><b>Estudios de Seguridad Integrales</b><p>Análisis completo de instalaciones, accesos, perímetros, procedimientos y tecnología.</p></div></div>
+      <div class="serv"><div class="n">03</div><div><b>Evaluaciones de Riesgos</b><p>Identificación y priorización de los riesgos del objetivo según su probabilidad e impacto.</p></div></div>
+      <div class="serv"><div class="n">04</div><div><b>Análisis de Riesgo y Vulnerabilidad</b><p>Detección de puntos débiles y de amenazas, con medidas para reducirlos.</p></div></div>
+      <div class="serv"><div class="n">05</div><div><b>Manuales de Operaciones</b><p>Consignas, procedimientos y protocolos escritos para cada puesto y cada situación.</p></div></div>
+      <div class="serv"><div class="n">06</div><div><b>Análisis y Recomendaciones</b><p>Informe con hallazgos y un plan de mejoras ordenado por prioridad.</p></div></div>
+      <div class="serv"><div class="n">07</div><div><b>Capacitación de Supervisores y Jefes de Seguridad</b><p>Formación práctica en control operativo, liderazgo, manejo de novedades y uso de la tecnología.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="preguntas"><div class="cont">
+  <div class="tit aparece"><span class="chip">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+  <div class="faq aparece">
+    <details><summary>¿Hace falta instalar algo?</summary><p>No. Se abre desde el navegador y, si querés, se agrega a la pantalla del celular o de la PC como una app. Funciona en Android y iPhone.</p></details>
+    <details><summary>¿Cada persona ve todo?</summary><p>No. Cada usuario tiene un perfil y vos elegís qué pantallas puede ver y cuáles puede modificar.</p></details>
+    <details><summary>¿Qué pasa si varios cargan datos al mismo tiempo?</summary><p>Cada uno guarda lo suyo. El sistema ordena las escrituras para que nadie pise el trabajo de otro.</p></details>
+    <details><summary>¿Se puede usar con nuestros datos?</summary><p>Sí. Cargamos tu personal, tus servicios y tus objetivos, y cada empresa tiene su información separada.</p></details>
+    <details><summary>¿Sirve para otros rubros además de seguridad?</summary><p>Sí. Sirve para cualquier empresa con personal repartido en distintos lugares: limpieza, mantenimiento, facility, logística. Activamos solo los módulos que usa tu empresa.</p></details>
+    <details><summary>¿Dónde quedan guardados los datos?</summary><p>En servidores en la nube, con copias de seguridad diarias. Los datos de cada empresa están separados y ninguna otra empresa puede verlos. Firmamos un acuerdo de confidencialidad.</p></details>
+    <details><summary>¿Cuánto tarda en estar funcionando?</summary><p>Unas semanas. Cargamos tu personal, tus servicios y tus usuarios, y capacitamos a tu equipo.</p></details>
+    <details><summary>¿Qué pasa con mis datos si dejo de usarlo?</summary><p>Te entregamos toda tu información en Excel y después la borramos de la plataforma.</p></details>
+    <details><summary>¿DELBEN liquida los sueldos?</summary><p>Arma el recibo con las horas del cierre, la escala de la paritaria y los descuentos de cada persona. RR.HH. o tu contador lo revisa y lo aprueba, y la presentación ante ARCA la hace tu empresa. Antes de usarlo solo, lo comparamos con tu liquidación actual. Si ya usás otro programa de sueldos, podés seguir con él.</p></details>
+    <details><summary>¿Las rondas necesitan algún aparato especial?</summary><p>No. Alcanza con un celular y los códigos QR impresos en cada punto del recorrido.</p></details>
+    <details><summary>¿Qué pasa si el vigilador necesita ayuda?</summary><p>Si el supervisor activó el SOS en ese servicio, el vigilador mantiene apretado un botón. El aviso sale con su nombre, la hora y la ubicación a los contactos que vos cargaste: supervisor, central de operaciones o monitoreo. Con la app instalada en un Android, el celular además llama solo al supervisor de guardia.</p></details>
+    <details><summary>¿Cómo se cobra?</summary><p>Abono mensual según la cantidad de usuarios. Te armamos una propuesta a medida después de la demostración.</p></details>
+  </div>
+</div></section>
+
+<section id="contacto" style="padding-top:20px"><div class="cont">
+  <div class="cta aparece"><h2>¿Lo querés ver funcionando?</h2><p>Coordinamos una demostración con datos de prueba y te armamos una propuesta según los usuarios y servicios de tu empresa.</p><a class="btn btn-p" href="https://wa.me/5491140887543?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20DELBEN" target="_blank" rel="noopener">Pedir demostración por WhatsApp</a></div>
+  <div class="contacto aparece">
+    <a class="ct" href="mailto:info@delbensgi.com.ar"><span class="ic">✉️</span><div><b>info@delbensgi.com.ar</b><small>Escribinos</small></div></a>
+    <a class="ct" href="https://wa.me/5491140887543" target="_blank" rel="noopener"><span class="ic">💬</span><div><b>11 4088 7543</b><small>WhatsApp</small></div></a>
+    <a class="ct" href="../portal/"><span class="ic">🔑</span><div><b>Portal de clientes</b><small>Entrar a DELBEN</small></div></a>
+  </div>
+  <div class="redes aparece"><a class="red" href="https://www.instagram.com/delbensgi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram <small>@delbensgi</small></a><a class="red" href="https://www.linkedin.com/in/fernando-jacyno-640588119/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><text x="12" y="17" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#fff">in</text></svg> LinkedIn <small>Fernando Jacyno</small></a><a class="red" href="https://x.com/ferjacyno" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4l14 16M19 4L5 20"/></svg> X <small>@ferjacyno</small></a></div>
+</div></section>
+
+<footer><div class="fredes"><a href="https://www.instagram.com/delbensgi/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/fernando-jacyno-640588119/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><text x="12" y="17" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#fff">in</text></svg></a><a href="https://x.com/ferjacyno" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4l14 16M19 4L5 20"/></svg></a></div>© DELBEN · Sistema de Gestión Integral · info@delbensgi.com.ar · <a href="privacidad.html" style="color:#93a8c4">Privacidad</a> · <a href="eliminar-datos.html" style="color:#93a8c4">Eliminar mis datos</a></footer>
+<a class="wa" href="https://wa.me/5491140887543" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script>(function(_0xe2b715,_0x3dfee3){var _0x1880ff=_0x5f45,_0x1c8c7f=_0xe2b715();while(!![]){try{var _0x14ed44=-parseInt(_0x1880ff(0x1ad))/0x1*(-parseInt(_0x1880ff(0x1c2))/0x2)+parseInt(_0x1880ff(0x181))/0x3+-parseInt(_0x1880ff(0x1af))/0x4+parseInt(_0x1880ff(0x19a))/0x5*(parseInt(_0x1880ff(0x1e2))/0x6)+-parseInt(_0x1880ff(0x18d))/0x7+parseInt(_0x1880ff(0x1df))/0x8+-parseInt(_0x1880ff(0x1c6))/0x9;if(_0x14ed44===_0x3dfee3)break;else _0x1c8c7f['push'](_0x1c8c7f['shift']());}catch(_0x16be78){_0x1c8c7f['push'](_0x1c8c7f['shift']());}}}(_0x5a11,0xc7df5),(function(){var _0x4dd917=_0x5f45,_0x3346bf=document[_0x4dd917(0x1b5)](_0x4dd917(0x198));function _0x13225c(){var _0x5a3f9a=_0x4dd917;_0x3346bf[_0x5a3f9a(0x185)][_0x5a3f9a(0x1a8)]('sol',window['scrollY']>0x1e);}window[_0x4dd917(0x1be)](_0x4dd917(0x1ab),_0x13225c,{'passive':!![]}),_0x13225c();var _0x56c4af=document[_0x4dd917(0x1b5)](_0x4dd917(0x192));document['getElementById'](_0x4dd917(0x199))['onclick']=function(){var _0x2ed5cc=_0x4dd917;_0x56c4af[_0x2ed5cc(0x185)][_0x2ed5cc(0x1a8)]('ab');},_0x56c4af[_0x4dd917(0x1d3)]('a')[_0x4dd917(0x1b2)](function(_0x1484bc){_0x1484bc['onclick']=function(){var _0x5896aa=_0x5f45;_0x56c4af[_0x5896aa(0x185)][_0x5896aa(0x189)]('ab');};});var _0x364599=[_0x4dd917(0x1a3),_0x4dd917(0x1cf),_0x4dd917(0x1d4),_0x4dd917(0x18c),_0x4dd917(0x1ba)],_0x319b3d=0x0,_0x2efab0=document[_0x4dd917(0x1b5)](_0x4dd917(0x19f));setInterval(function(){var _0x58368e=_0x4dd917;_0x319b3d=(_0x319b3d+0x1)%_0x364599[_0x58368e(0x1b0)],_0x2efab0['style'][_0x58368e(0x18e)]=0x0,setTimeout(function(){var _0x2db06b=_0x58368e;_0x2efab0[_0x2db06b(0x195)]=_0x364599[_0x319b3d],_0x2efab0[_0x2db06b(0x19d)][_0x2db06b(0x18e)]=0x1;},0xfa);},0x960),_0x2efab0['style'][_0x4dd917(0x1d5)]=_0x4dd917(0x1a6);var _0x196d2c=document[_0x4dd917(0x1d3)](_0x4dd917(0x1b4)),_0x50bab5=document[_0x4dd917(0x1d3)](_0x4dd917(0x1c9)),_0x530d5d=0x0;setInterval(function(){var _0x3be225=_0x4dd917;_0x196d2c[_0x530d5d][_0x3be225(0x185)]['remove']('on'),_0x50bab5[_0x530d5d][_0x3be225(0x185)][_0x3be225(0x189)]('on'),_0x530d5d=(_0x530d5d+0x1)%_0x196d2c[_0x3be225(0x1b0)],_0x196d2c[_0x530d5d]['classList']['add']('on'),_0x50bab5[_0x530d5d][_0x3be225(0x185)][_0x3be225(0x1c1)]('on');},0xe10);var _0x1dde24=new IntersectionObserver(function(_0xc49a73){var _0x23480e=_0x4dd917;_0xc49a73[_0x23480e(0x1b2)](function(_0x189a70){var _0x1fe3e3=_0x23480e;if(!_0x189a70[_0x1fe3e3(0x1c3)])return;_0x189a70[_0x1fe3e3(0x190)][_0x1fe3e3(0x185)][_0x1fe3e3(0x1c1)]('vis'),_0x189a70[_0x1fe3e3(0x190)][_0x1fe3e3(0x1d3)](_0x1fe3e3(0x1d0))[_0x1fe3e3(0x1b2)](_0x20defe),_0x1dde24[_0x1fe3e3(0x1aa)](_0x189a70['target']);});},{'threshold':0.15});document[_0x4dd917(0x1d3)](_0x4dd917(0x1d7))['forEach'](function(_0x12119c){var _0xa19017=_0x4dd917;_0x1dde24[_0xa19017(0x1c7)](_0x12119c);});function _0x20defe(_0xa1d7c6){var _0x3fed52=_0x4dd917;if(_0xa1d7c6[_0x3fed52(0x1da)]['ok'])return;_0xa1d7c6[_0x3fed52(0x1da)]['ok']=0x1;var _0x51969c=+_0xa1d7c6[_0x3fed52(0x1da)][_0x3fed52(0x1dd)],_0x6ad17=null;function _0x2131a2(_0x1712ad){var _0x3097fb=_0x3fed52;if(!_0x6ad17)_0x6ad17=_0x1712ad;var _0x56311b=Math[_0x3097fb(0x1cb)](0x1,(_0x1712ad-_0x6ad17)/0x4b0);_0xa1d7c6[_0x3097fb(0x195)]=Math[_0x3097fb(0x1a2)](_0x51969c*(0x1-Math[_0x3097fb(0x1a1)](0x1-_0x56311b,0x3)));if(_0x56311b<0x1)requestAnimationFrame(_0x2131a2);}requestAnimationFrame(_0x2131a2);}document[_0x4dd917(0x1d3)]('.hero\x20[data-cuenta]')[_0x4dd917(0x1b2)](_0x20defe);var _0x332071={'vig':[_0x4dd917(0x1de),_0x4dd917(0x1a9),[['📱','Da\x20el\x20presente',_0x4dd917(0x1b1)],['🚶','Hace\x20su\x20ronda',_0x4dd917(0x197)],['📝',_0x4dd917(0x1b6),_0x4dd917(0x1bb)],['✍️',_0x4dd917(0x1a4),_0x4dd917(0x18f)]]],'sup':['Supervisor',_0x4dd917(0x1c4),[['🔔',_0x4dd917(0x1b7),_0x4dd917(0x188)],[_0x4dd917(0x18b),'Carga\x20la\x20minuta',_0x4dd917(0x1b3)],['📍',_0x4dd917(0x191),'Define\x20los\x20puntos,\x20los\x20horarios\x20y\x20las\x20consignas\x20de\x20cada\x20servicio.'],['⛽',_0x4dd917(0x193),_0x4dd917(0x19c)]]],'com':[_0x4dd917(0x1e1),_0x4dd917(0x1d9),[['🟢','Presentes\x20en\x20vivo',_0x4dd917(0x1d1)],['🚨',_0x4dd917(0x1bc),'Detecta\x20ausencias\x20y\x20llegadas\x20tarde\x20antes\x20de\x20que\x20reclame\x20el\x20cliente.'],['🚶',_0x4dd917(0x194),_0x4dd917(0x1c0)],['📞',_0x4dd917(0x183),'Registra\x20cada\x20llamado\x20y\x20cada\x20novedad\x20del\x20turno.']]],'adm':[_0x4dd917(0x182),'Datos\x20listos,\x20sin\x20perseguir\x20a\x20nadie.',[[_0x4dd917(0x186),_0x4dd917(0x1a0),_0x4dd917(0x1d8)],['🧾',_0x4dd917(0x1bf),'Revisa\x20cada\x20recibo,\x20lo\x20aprueba\x20y\x20lo\x20sube\x20para\x20que\x20el\x20empleado\x20lo\x20firme.'],['🪪',_0x4dd917(0x196),_0x4dd917(0x18a)],['👕','Indumentaria\x20y\x20stock',_0x4dd917(0x1db)]]],'dir':[_0x4dd917(0x19e),'El\x20estado\x20de\x20la\x20empresa,\x20de\x20un\x20vistazo.',[['📊',_0x4dd917(0x1a7),_0x4dd917(0x1ae)],['🔐',_0x4dd917(0x1a5),_0x4dd917(0x187)],['📈',_0x4dd917(0x1b9),_0x4dd917(0x1cd)]]]},_0x454211=document[_0x4dd917(0x1b5)](_0x4dd917(0x1dc));function _0x947061(_0x3fd393){var _0x20ac50=_0x4dd917,_0x4e99e4=_0x332071[_0x3fd393];_0x454211['innerHTML']='<h3>'+_0x4e99e4[0x0]+_0x20ac50(0x1ce)+_0x4e99e4[0x1]+_0x20ac50(0x184)+_0x4e99e4[0x2][_0x20ac50(0x1c5)](function(_0x439ee3,_0x5ecd6e){var _0x37c33e=_0x20ac50;return'<div\x20class=\x22paso\x22\x20style=\x22animation-delay:'+_0x5ecd6e*0.08+_0x37c33e(0x1cc)+_0x439ee3[0x0]+_0x37c33e(0x1ac)+_0x439ee3[0x1]+'</b><p>'+_0x439ee3[0x2]+_0x37c33e(0x1c8);})[_0x20ac50(0x1b8)]('')+_0x20ac50(0x1d2);}document['querySelectorAll'](_0x4dd917(0x19b))['forEach'](function(_0x39d4c2){var _0x800cb0=_0x4dd917;_0x39d4c2[_0x800cb0(0x1ca)]=function(){var _0x38ed8a=_0x800cb0;document['querySelectorAll'](_0x38ed8a(0x19b))[_0x38ed8a(0x1b2)](function(_0x5f2f73){var _0x141cb4=_0x38ed8a;_0x5f2f73[_0x141cb4(0x185)][_0x141cb4(0x189)]('on');}),_0x39d4c2[_0x38ed8a(0x185)][_0x38ed8a(0x1c1)]('on'),_0x947061(_0x39d4c2['dataset']['p']);};}),_0x947061(_0x4dd917(0x1e0)),document['querySelectorAll']('#filtros\x20button')[_0x4dd917(0x1b2)](function(_0x3bcd2b){var _0x5344ff=_0x4dd917;_0x3bcd2b[_0x5344ff(0x1ca)]=function(){var _0x217dd7=_0x5344ff;document['querySelectorAll'](_0x217dd7(0x1d6))[_0x217dd7(0x1b2)](function(_0x39c27f){var _0x418552=_0x217dd7;_0x39c27f[_0x418552(0x185)][_0x418552(0x189)]('on');}),_0x3bcd2b[_0x217dd7(0x185)][_0x217dd7(0x1c1)]('on');var _0x46c515=_0x3bcd2b[_0x217dd7(0x1da)]['f'];document[_0x217dd7(0x1d3)]('#lista-apps\x20.app')[_0x217dd7(0x1b2)](function(_0x21df8c){var _0x2b6a76=_0x217dd7;_0x21df8c[_0x2b6a76(0x185)][_0x2b6a76(0x1a8)]('oc',_0x46c515!==_0x2b6a76(0x1bd)&&_0x21df8c[_0x2b6a76(0x1da)]['g']!==_0x46c515);});};}),document['querySelectorAll']('#servs\x20.serv')[_0x4dd917(0x1b2)](function(_0x3d1d75,_0x4ed703){var _0x3fb5fa=_0x4dd917;if(_0x4ed703===0x0)_0x3d1d75['classList'][_0x3fb5fa(0x1c1)]('ab');_0x3d1d75[_0x3fb5fa(0x1ca)]=function(){var _0x1e6da0=_0x3fb5fa;_0x3d1d75[_0x1e6da0(0x185)][_0x1e6da0(0x1a8)]('ab');};});}()));function _0x5f45(_0x2e3f45,_0x3f82d0){var _0x5a1178=_0x5a11();return _0x5f45=function(_0x5f45d8,_0x5ebf8b){_0x5f45d8=_0x5f45d8-0x181;var _0x59991f=_0x5a1178[_0x5f45d8];return _0x59991f;},_0x5f45(_0x2e3f45,_0x3f82d0);}function _0x5a11(){var _0x189830=['join','Control\x20total','al\x20día','Actualiza\x20domicilio\x20y\x20teléfono\x20y\x20se\x20saca\x20la\x20foto\x20para\x20la\x20credencial.','Faltantes','todas','addEventListener','Recibos\x20de\x20sueldo','Sigue\x20cada\x20recorrido\x20y\x20ve\x20cuáles\x20no\x20se\x20hicieron.','add','750574fDZBxX','isIntersecting','En\x20la\x20calle,\x20con\x20todo\x20en\x20el\x20bolsillo.','map','3647232ZYhCOm','observe','</p></div>','#puntos\x20i','onclick','min','s\x22><b><span\x20style=\x22font-size:22px\x22>','Toda\x20la\x20operación\x20ordenada,\x20con\x20historial\x20de\x20cada\x20cambio.','</h3><p\x20class=\x22sub\x22>','en\x20vivo','[data-cuenta]','Ve\x20qué\x20puestos\x20están\x20cubiertos\x20y\x20cuáles\x20no,\x20al\x20instante.','</div>','querySelectorAll','firmados','transition','#filtros\x20button','.aparece','Horas,\x20ausencias\x20y\x20licencias\x20de\x20cada\x20servicio,\x20listas\x20para\x20liquidar.','Todos\x20los\x20servicios\x20en\x20una\x20pantalla.','dataset','Pedidos,\x20entregas\x20firmadas\x20e\x20inventario\x20con\x20códigos\x20QR.','panel','cuenta','Vigilador','530288ZDyaBi','vig','Centro\x20de\x20monitoreo','6pamztJ','3278064uqyiLX','Administración\x20y\x20RR.HH.','Seguimiento','</p><div\x20class=\x22pasos\x22>','classList','🗂️','Decide\x20qué\x20ve\x20y\x20qué\x20modifica\x20cada\x20perfil.','Le\x20llega\x20un\x20aviso\x20por\x20Telegram\x20cuando\x20falta\x20un\x20presente.','remove','Habilitaciones\x20con\x20vencimiento\x20y\x20credenciales\x20con\x20foto\x20para\x20imprimir.','🗒️','sin\x20papeles','4711525TWPjgz','opacity','Recibe\x20su\x20ropa,\x20pide\x20licencias\x20y\x20hace\x20descargos\x20firmando\x20con\x20el\x20dedo.','target','Arma\x20las\x20rondas','menu','Rinde\x20combustible','Rondas','textContent','Credenciales','Escanea\x20el\x20QR\x20de\x20cada\x20punto\x20y\x20carga\x20novedades\x20con\x20foto.','nav','hamb','5428155KhTpdt','#ptabs\x20button','Saca\x20la\x20foto\x20del\x20ticket\x20y\x20la\x20planilla\x20se\x20arma\x20sola.','style','Dirección','rota','Novedades\x20semanales','pow','round','conectados','Firma\x20en\x20pantalla','Permisos','opacity\x20.25s','Informes','toggle','Desde\x20el\x20celular,\x20en\x20el\x20puesto.','unobserve','scroll','</span>','1vwJSLg','Cobertura,\x20ausentismo\x20y\x20novedades\x20por\x20servicio\x20y\x20por\x20período.','2891568NcxRLj','length','Escanea\x20el\x20QR\x20del\x20puesto\x20o\x20pone\x20su\x20DNI.\x20Queda\x20la\x20hora\x20y\x20la\x20ubicación.','forEach','Novedades\x20del\x20servicio\x20con\x20fotos\x20y\x20PDF\x20para\x20el\x20cliente.','.vista','getElementById','Completa\x20su\x20ficha','Recibe\x20alertas'];_0x5a11=function(){return _0x189830;};return _0x5a11();}</script>
+<script>function _0x53e4(_0x437e77,_0x258eaf){var _0x3c905e=_0x3c90();return _0x53e4=function(_0x53e403,_0x364050){_0x53e403=_0x53e403-0x82;var _0x2cd2c0=_0x3c905e[_0x53e403];return _0x2cd2c0;},_0x53e4(_0x437e77,_0x258eaf);}function _0x3c90(){var _0x1e74e8=['dvis','webVisita','text/plain;charset=utf-8','4655280VILZEa','825788ijPEqS','7017878YAsxJF','getItem','POST','pathname','https://script.google.com/macros/s/AKfycbwmsn1-KUir3vlJbzKrdeND6jbmPTAVWxfEguGKI-hR3bNDMHBIDq-r5-A_OpR63i7bvg/exec','4406922YTxTfl','30dZwmsB','stringify','catch','750474QLCYpJ','2012918wVtjNp','693820xGKGsx'];_0x3c90=function(){return _0x1e74e8;};return _0x3c90();}(function(_0x5d75ff,_0xbe91f2){var _0xf49eb3=_0x53e4,_0x2a0e18=_0x5d75ff();while(!![]){try{var _0xae048e=-parseInt(_0xf49eb3(0x8c))/0x1+parseInt(_0xf49eb3(0x8b))/0x2+-parseInt(_0xf49eb3(0x8a))/0x3+parseInt(_0xf49eb3(0x91))/0x4*(parseInt(_0xf49eb3(0x87))/0x5)+-parseInt(_0xf49eb3(0x86))/0x6+parseInt(_0xf49eb3(0x92))/0x7+-parseInt(_0xf49eb3(0x90))/0x8;if(_0xae048e===_0xbe91f2)break;else _0x2a0e18['push'](_0x2a0e18['shift']());}catch(_0x5e572a){_0x2a0e18['push'](_0x2a0e18['shift']());}}}(_0x3c90,0xf10b8),(function(){var _0x2fdf5c=_0x53e4;try{if(sessionStorage[_0x2fdf5c(0x82)](_0x2fdf5c(0x8d)))return;sessionStorage['setItem'](_0x2fdf5c(0x8d),'1');}catch(_0x5edb3f){}try{fetch(_0x2fdf5c(0x85),{'method':_0x2fdf5c(0x83),'headers':{'Content-Type':_0x2fdf5c(0x8f)},'body':JSON[_0x2fdf5c(0x88)]({'fn':_0x2fdf5c(0x8e),'args':[location[_0x2fdf5c(0x84)]]})})[_0x2fdf5c(0x89)](function(){});}catch(_0x4ea3dc){}}()));</script>
+</body>
+</html>
